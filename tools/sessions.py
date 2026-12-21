@@ -54,6 +54,12 @@ FRIENDLY = {
 }
 EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max"]
 EFFORT_LABEL = {"low": "Low", "medium": "Medium", "high": "High", "xhigh": "Extra high", "max": "Max"}
+# Slash commands that change settings or show info without Claude replying: left off the page.
+HOUSEKEEPING = {"/model", "/effort", "/compact", "/context", "/cost", "/usage", "/clear", "/config", "/status",
+                "/help", "/fast", "/login", "/logout", "/permissions", "/memory", "/resume", "/rename", "/theme",
+                "/vim", "/exit", "/doctor", "/mcp", "/hooks", "/agents", "/add-dir", "/export", "/copy", "/plugin",
+                "/ide", "/terminal-setup", "/statusline", "/privacy-settings", "/release-notes", "/upgrade",
+                "/output-style", "/todos", "/tasks"}
 SKIP_TOOLS = {"ToolSearch", "TodoWrite", "TaskOutput"}
 REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 LOCAL_PATH = re.compile(r"(?<![\w/])(?:~|/Users/[\w.-]+|/private/tmp|/tmp|/var/folders)(?:/[\w.@+-]+)+/?")
@@ -125,6 +131,18 @@ def friendly_tool(name):
     return FRIENDLY.get(name, ("tool call", "tool calls"))
 
 
+def command_text(content):
+    """'/name args' for a slash command the user typed, else ''."""
+    text = content if isinstance(content, str) else ""
+    m = re.search(r"<command-name>(.*?)</command-name>", text, re.S)
+    if not text.startswith("<command-") or not m:
+        return ""
+    args = re.search(r"<command-args>(.*?)</command-args>", text, re.S)
+    name = m.group(1).strip()
+    name = name if name.startswith("/") else "/" + name
+    return (name + " " + (args.group(1).strip() if args else "")).strip()
+
+
 def user_text(content):
     if isinstance(content, str):
         pieces = [content]
@@ -141,6 +159,10 @@ def user_text(content):
     return text
 
 
+def local_date(ts):
+    return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone().date().isoformat() if ts else ""
+
+
 def extract(jsonl_path):
     rows = []
     for line in open(jsonl_path, encoding="utf-8"):
@@ -154,14 +176,20 @@ def extract(jsonl_path):
         session_id = session_id or d.get("sessionId")
         if d.get("type") == "ai-title":
             title = d.get("aiTitle") or title
-        if d.get("isSidechain") or d.get("isMeta") or d.get("isApiErrorMessage"):
+        if d.get("isSidechain") or d.get("isMeta") or d.get("isApiErrorMessage") or d.get("isCompactSummary"):
             continue
         msg = d.get("message") or {}
         if d.get("type") == "user":
-            text = user_text(msg.get("content"))
+            command = command_text(msg.get("content"))
+            if command and command.split()[0] in HOUSEKEEPING:
+                continue
+            text = command or user_text(msg.get("content"))
             if text:
                 first_ts = first_ts or d.get("timestamp")
-                turns.append({"role": "user", "text": text})
+                turn = {"role": "user", "text": text, "date": local_date(d.get("timestamp"))}
+                if command:
+                    turn["command"] = True
+                turns.append(turn)
                 pending_tools = collections.Counter()
         elif d.get("type") == "assistant" and isinstance(msg.get("content"), list):
             model = msg.get("model") or model
@@ -177,9 +205,7 @@ def extract(jsonl_path):
                         turns[-1]["parts"].append({"type": "tools", "tools": dict(pending_tools)})
                         pending_tools = collections.Counter()
                     turns[-1]["parts"].append({"type": "text", "text": b["text"].strip()})
-    date = ""
-    if first_ts:
-        date = dt.datetime.fromisoformat(first_ts.replace("Z", "+00:00")).astimezone().date().isoformat()
+    date = local_date(first_ts)
     effort = sorted(efforts, key=lambda e: EFFORT_ORDER.index(e) if e in EFFORT_ORDER else 99)
     return {"title": title, "session_id": session_id, "model": model_name(model), "effort": effort,
             "date": date, "turns": turns}
@@ -253,6 +279,8 @@ def normalize(data):
                     break
             kept.append(t)
         data["turns"] = kept
+    dates = [t["date"] for t in data["turns"] if t["role"] == "user" and t.get("date")]
+    data["updated"] = max(dates) if dates else data.get("date", "")
     for t in data["turns"]:
         if t["role"] == "user":
             t["text"] = clean(t["text"], data)
@@ -365,10 +393,25 @@ def fmt_date(iso):
         return iso
 
 
+def date_span(start, end):
+    """'December 21, 2026', 'December 21 to 23, 2026', 'November 30 to December 2, 2026'."""
+    if not end or end <= start:
+        return fmt_date(start)
+    try:
+        a, b = dt.date.fromisoformat(start), dt.date.fromisoformat(end)
+    except ValueError:
+        return f"{start} to {end}"
+    if a.year != b.year:
+        return f"{fmt_date(start)} to {fmt_date(end)}"
+    if a.month != b.month:
+        return f"{a.strftime('%B %-d')} to {b.strftime('%B %-d')}, {b.year}"
+    return f"{a.strftime('%B %-d')} to {b.day}, {b.year}"
+
+
 def meta_line(data):
     effort = data.get("effort") or []
     labels = [EFFORT_LABEL.get(e, e) for e in effort]
-    parts = [fmt_date(data["date"]), html.escape(data["model"])]
+    parts = [date_span(data["date"], data.get("updated")), html.escape(data["model"])]
     if labels:
         parts.append(html.escape(labels[0] if len(labels) == 1 else f"{labels[0]} to {labels[-1]}") + " effort")
     parts.append(f"{prompt_count(data)} prompts")
@@ -403,8 +446,9 @@ def render_session(data):
                 'unedited except where marked. Tool calls and their raw output are left out.</p>')
     for t in data["turns"]:
         if t["role"] == "user":
-            body.append(f'<section class="turn turn-user"><div class="who">{AUTHOR}</div>'
-                        f'{linkify_escaped(clean(t["text"], data))}</section>')
+            text = (f'<p><code>{html.escape(t["text"])}</code></p>' if t.get("command")
+                    else linkify_escaped(clean(t["text"], data)))
+            body.append(f'<section class="turn turn-user"><div class="who">{AUTHOR}</div>{text}</section>')
         else:
             inner = []
             for p in t["parts"]:

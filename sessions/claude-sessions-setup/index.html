@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sharing Claude sessions publicly, and building this page | Claude Sessions | Adam Kruger</title>
-  <meta name="description" content="Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.">
+  <meta name="description" content="Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in. The rest covers publishing from other devices and how to update a page like this one.">
   <link rel="canonical" href="https://adamkruger.vercel.app/sessions/claude-sessions-setup/">
   <meta property="og:title" content="Sharing Claude sessions publicly, and building this page | Claude Sessions | Adam Kruger">
-  <meta property="og:description" content="Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.">
+  <meta property="og:description" content="Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in. The rest covers publishing from other devices and how to update a page like this one.">
   <meta property="og:url" content="https://adamkruger.vercel.app/sessions/claude-sessions-setup/">
   <meta property="og:type" content="article">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,9 +33,9 @@
 <main class="session-page">
 <a class="back" href="/sessions/">← All Claude sessions</a>
 <h1>Sharing Claude sessions publicly, and building this page</h1>
-<p class="session-meta">December 21, 2026 · Claude Opus 5.5 · Extra high effort · 7 prompts</p>
+<p class="session-meta">December 21, 2026 · Claude Opus 5.5 · Extra high effort · 10 prompts</p>
 <div class="topics"><a class="topic" href="/sessions/?topic=Claude Code">Claude Code</a><a class="topic" href="/sessions/?topic=Publishing">Publishing</a><a class="topic" href="/sessions/?topic=Privacy">Privacy</a><a class="topic" href="/sessions/?topic=Meta">Meta</a></div>
-<div class="summary"><div class="label">Summary (written by Claude)</div><p>Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.</p></div>
+<div class="summary"><div class="label">Summary (written by Claude)</div><p>Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in. The rest covers publishing from other devices and how to update a page like this one.</p></div>
 <p class="ai-notice">This is a copy of the conversation from Claude Code's session file: my prompts and Claude's replies, unedited except where marked. Tool calls and their raw output are left out.</p>
 <section class="turn turn-user"><div class="who">Adam</div><p>plz search the internet to see if there&#x27;s a public repo / free tool that exists for exporting/sharing select claude chats. I often find there are certain Claude chats I have that I either want to share the transcript with select people, or I want to share the transcript publicly with the internet.</p></section>
 <section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 4 web searches, 3 helper agents</div><p>Yes, there are a few free options. Which one fits depends on whether it's a claude.ai chat or a Claude Code session, and on the fact that your CG account is on a Team/Enterprise plan.</p>
@@ -232,6 +232,58 @@ Your site is plain HTML, CSS and JavaScript with no framework, so I'd keep this 
 <li><strong>One habit:</strong> if you want my last answer in a session to appear on the page, run <code>/publish-session</code> in a new message after that answer.</li>
 </ul>
 <p>Reply with anything, even just &quot;go&quot;, and I'll refresh, push, and send you the live link.</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>Yeah, you can go ahead. You can make it public now.<br>I&#x27;m going to want to be able to do this from, I guess, the most common places that I&#x27;m chatting with Claude:<br>1. On my work computer, on my work subscription, through the Claude Code terminal.<br>2. On my phone, on the Claude mobile app, either using chat or code. It sounds like I shouldn&#x27;t use chat. Correct me if I&#x27;m wrong. When I&#x27;m on mobile, I should use code instead of chat, and then you said we could try making it work there.<br>3. On my personal laptop, on my personal subscription, in the terminal using Claude Code.</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><p>Publishing now. While that runs, a helper is checking the docs on getting phone Code sessions onto a computer (teleport), so my answer on mobile is accurate.</p>
+<div class="tool-note">Claude used 1 helper agent</div><p>The docs settle most of the phone question (details in my answer below). Now updating the script so the public data files only hold the cleaned text, then publishing.</p>
+<div class="tool-note">Claude used 1 terminal command</div><p>That kept your latest message too. I'm ending the page at my previous reply (the future-sessions answer) instead.</p>
+<div class="tool-note">Claude used 1 terminal command</div><p>Check is clean and the page ends with the future-sessions answer. Next, I'm moving the publish skill into the site's repo so your laptop and phone sessions can use the same copy, then committing.</p>
+<div class="tool-note">Claude used 2 files written, 5 terminal commands</div><p>All the matches are harmless: the word &quot;scratchpad&quot; in my reply, and the script's own path-matching pattern. Committing and pushing to your live site now.</p>
+<div class="tool-note">Claude used 2 terminal commands</div><p>It's live. Stopping the local preview server and updating my notes.</p>
+<div class="tool-note">Claude used 2 terminal commands</div><p>The page is live: https://adamkruger.vercel.app/sessions/claude-sessions-setup/</p>
+<ul>
+<li><strong>Checked:</strong> the homepage link, the sessions list, the session page and the sitemap all load on the live site. It was up about 30 seconds after the push.</li>
+<li><strong>Where the page ends:</strong> with my answer about future sessions. This latest exchange isn't on it. I kept the CG mentions.</li>
+<li><strong>One change:</strong> the publish command now lives in your site's public repo, so every computer and phone session uses the same copy. This Mac points to it.</li>
+</ul>
+<p><strong>Your three setups</strong></p>
+<ol>
+<li><strong>Work computer, terminal:</strong> ready now. Type <code>/publish-session</code> in any session.</li>
+<li><strong>Phone:</strong> you're right that you should use Code rather than Chat. One addition: start the Code session on your personal-website repo.
+<ul>
+<li><strong>Why:</strong> phone Code sessions run in the cloud and only load commands saved in the repo they start on. They can also push to GitHub, so <code>/publish-session</code> should work right from your phone.</li>
+<li><strong>Backup:</strong> on a computer that has the repo and is signed in to the same Claude account, run <code>claude --teleport</code> to pull the session down, then <code>/publish-session</code>.</li>
+<li><strong>Account:</strong> if your phone uses your work account, connecting GitHub there needs a CG admin to turn on the GitHub connector, and it would link your personal repo to your work account. Your personal account avoids both.</li>
+<li><strong>Not tested yet:</strong> I'm about 70% confident it works the first time. The open questions are whether the cloud session saves its file where the tool looks, and whether it can install the one Python package the tool needs. Next time you're on your phone, try a short Code session on the repo and type <code>/publish-session</code>, and I'll fix whatever breaks.</li>
+</ul>
+</li>
+<li><strong>Personal laptop, personal subscription:</strong> this needs a one-time setup of three commands, written up in the repo's <code>tools/README.md</code>. The easiest way is to open Claude Code on the laptop and say: &quot;Set up publish-session from github.com/kruger-adam/personal-website (see tools/README.md).&quot;</li>
+</ol>
+<p>Which subscription you're on doesn't matter to the tool itself. It just needs the repo and the command on that computer, or a phone Code session started on the repo.</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>In terms of running a publish session, for a session like this one, which is already on the website now: if it gets published to the website and then there&#x27;s more back and forth afterwards, does it automatically get added? Or do I need to run the public publish session thing again, or how do I basically update the existing transcript that&#x27;s already been published?</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 1 file edit</div><p>It doesn't update automatically. You run <code>/publish-session</code> again in the same session, and it updates the existing page at the same URL.</p>
+<p><strong>How an update works</strong></p>
+<ul>
+<li><strong>Run it in a new message.</strong> My most recent reply only gets saved to the session file once I finish it, so run the command in a fresh message after the reply you want included.</li>
+<li><strong>It picks up where it left off.</strong> It recognizes the session and adds the new back-and-forth. The title, topics, summary and any note you've written stay as they are.</li>
+<li><strong>Only the new part gets checked.</strong> I check the new turns, confirm the summary and topics still fit, show you a preview, and push once you say yes.</li>
+</ul>
+<p><strong>This page specifically:</strong> I set it to stop after your 7th message, so the page wouldn't end on the &quot;go ahead, publish&quot; exchange. When you update it, I'll ask where it should end now. I just added that step to the publish skill, because without it an update would quietly add nothing. That edit is only on this Mac for now and goes out with your next publish.</p>
+<p><strong>Why I'd keep it manual:</strong> whatever gets added should be checked for sensitive information before it goes public, and an automatic update would skip that check. That's 90% confidence. The only cost is typing the command again.</p>
+<p>The page shows only the date the session started. I can add an &quot;Updated [date]&quot; line to pages that get added to later. Want that?</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>What do you recommend I do? For example, this session that we published: now there&#x27;s been a continued conversation. Would you suggest that the behavior is that whenever I&#x27;m done with the continued conversation, I run `publish session`, or would you recommend something else?</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><p>I recommend publishing once, when a conversation is actually finished, rather than after every round of follow-ups. About 85% confident; the rest is taste.</p>
+<ul>
+<li><strong>Default:</strong> when you're done with a session, make your last message <code>/publish-session</code>. You get one check and one push.</li>
+<li><strong>Coming back later:</strong> if you add something worth sharing to the same session, run it again and the page updates.</li>
+<li><strong>New topic, new post:</strong> if the follow-up drifts into a different topic, start a new session and publish it as its own post. That keeps each post focused and easy to find by topic.</li>
+<li><strong>Skip the small stuff:</strong> a quick clarification after publishing doesn't need an update.</li>
+</ul>
+<p><strong>For this session:</strong> what we've covered since publishing (your three setups, how updates work) is useful how-to material for anyone trying this. So when we're done today, run <code>/publish-session</code> once and I'll extend the page through the end. The phone test belongs in its own post, since it will happen in a separate session anyway.</p>
+<p>The 15% is taste. Some people prefer short posts, in which case the follow-up would be a separate &quot;Part 2&quot; post linking back. I'd only do that if the page starts feeling long.</p>
+<p>When we do that update, I'd also add the &quot;Updated [date]&quot; line so readers can see the page grew after it was first posted.</p>
 </section>
 <a class="back" href="/sessions/">← All Claude sessions</a></main>
 <footer class="footer"><p>© 2026 Adam Kruger.</p></footer>
