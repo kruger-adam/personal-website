@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Alignment Bet | Adam Kruger</title>
+<meta name="description" content="Does alignment research lower or raise the odds of catastrophe, once you count that a breakthrough also makes building superintelligence more likely? Starts at Adam's view; set your own and share it.">
+<link rel="canonical" href="https://adamkruger.vercel.app/alignment-bet/">
+<meta property="og:title" content="The Alignment Bet">
+<meta property="og:description" content="Does alignment research lower or raise the odds of catastrophe? Compare your numbers with Adam's and share a link to yours.">
+<meta property="og:url" content="https://adamkruger.vercel.app/alignment-bet/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --page:#f4f6f9; --surface:#ffffff; --surface-2:#eef1f5;
+  --ink:#151a21; --ink-2:#4f5966; --muted:#7c8794; --hair:#dfe4ea; --hair-2:#cfd6de;
+  --accent:#2a78d6; --accent-soft:#e3eefb;
+  --good:#006300; --good-fill:#0ca30c; --good-soft:#e6f4e6;
+  --bad:#b32d2d; --bad-fill:#d03b3b; --bad-soft:#fbe9e9;
+  --grid:#e6e9ee; --focus:#2a78d6;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --page:#0e1116; --surface:#161a20; --surface-2:#1e232b;
+    --ink:#f2f4f7; --ink-2:#b6bec9; --muted:#8792a0; --hair:#2a313b; --hair-2:#353d48;
+    --accent:#3987e5; --accent-soft:#1a2a40;
+    --good:#4ec74e; --good-fill:#0ca30c; --good-soft:#12261a;
+    --bad:#ef7a7a; --bad-fill:#d03b3b; --bad-soft:#2d1717;
+    --grid:#262c35; --focus:#3987e5;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:calc(env(safe-area-inset-top,0px) + 28px) calc(env(safe-area-inset-bottom,0px) + 40px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-size:clamp(24px,3.4vw,34px);font-weight:600;letter-spacing:-0.01em;line-height:1.15;max-width:36ch}
+h1 .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1 .good{color:var(--good)}h1 .bad{color:var(--bad)}h1 .even{color:var(--ink-2)}
+.back{display:inline-block;font-size:13px;color:var(--ink-2);text-decoration:none;margin-bottom:16px}
+.back:hover{color:var(--accent)}
+.kicker{display:block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.kicker.brand{color:var(--accent);margin-bottom:10px}
+h2.claim{font-size:17px;font-weight:600;text-transform:none;letter-spacing:-0.005em;color:var(--ink);line-height:1.35;margin-top:6px;max-width:46ch}
+h2.claim .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+.lede{font-size:17px;color:var(--ink-2);max-width:62ch;margin-top:10px}
+.notice{margin-top:14px;padding:8px 12px;border:1px solid var(--hair);border-radius:6px;background:var(--surface-2);color:var(--ink-2);font-size:13px;max-width:78ch}
+.notice.placeholder{border-color:var(--bad-fill);background:var(--bad-soft);color:var(--bad);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,7fr) minmax(0,6fr);align-items:start}.sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}}
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:16px;padding:8px 12px;background:var(--surface);border:1px solid var(--hair);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.strip-label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.strip-val{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip-val.good{color:var(--good)}.strip-val.bad{color:var(--bad)}.strip-val.even{color:var(--ink-2)}
+.strip-link{font-size:12px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.extras{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px}
+@media (min-width:900px){.strip{display:none}.extras{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:10px;padding:18px 20px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.views{display:flex;flex-direction:column;gap:10px}
+.views-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.view-desc{font-size:13.5px;color:var(--ink-2);min-height:3em;max-width:70ch;padding:8px 12px;border-left:3px solid var(--hair-2);background:var(--surface-2);border-radius:0 6px 6px 0}
+.view-desc b{color:var(--ink);font-weight:500}
+.view-desc a{color:var(--accent)}
+button{font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--hair-2);border-radius:999px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--surface-2)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+legend{padding:0;margin-bottom:12px;display:block}
+.lever{display:flex;flex-direction:column;gap:6px}
+.lever-head{display:flex;align-items:baseline;gap:10px}
+.lever-head label{font-weight:500;flex:1;min-width:0}
+.sym{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:var(--surface-2);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.adam{font-family:var(--mono);font-size:12px;color:var(--accent);white-space:nowrap}
+.val{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.lever input[type=range]{width:100%;margin:0;accent-color:var(--accent);height:28px}
+.lever input[type=range]:disabled{opacity:.45}
+.hint{font-size:13px;color:var(--muted);max-width:60ch}
+.intro{font-size:13.5px;color:var(--ink-2);max-width:62ch;margin-top:-6px}
+.tie{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.tie input{accent-color:var(--accent);margin:0}
+.verdict{border-width:1px;border-left-width:6px}
+.verdict.good{border-left-color:var(--good-fill);background:var(--good-soft)}
+.verdict.bad{border-left-color:var(--bad-fill);background:var(--bad-soft)}
+.verdict.even{border-left-color:var(--hair-2)}
+.verdict .scope{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.verdict .tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.verdict.good .tag{color:var(--good)}
+.verdict.bad .tag{color:var(--bad)}
+.verdict.even .tag{color:var(--ink-2)}
+.hero{font-size:52px;font-weight:600;line-height:1;margin-top:10px;letter-spacing:-0.02em}
+.hero small{font-size:16px;font-weight:500;color:var(--ink-2);letter-spacing:0;margin-left:8px}
+.verdict p.sum{margin-top:10px;color:var(--ink-2);max-width:56ch}
+.cmp{margin-top:12px;padding-top:10px;border-top:1px dashed var(--hair-2);font-size:13.5px;color:var(--ink-2);max-width:56ch}
+.cmp b{color:var(--accent);font-weight:600}
+.mini .hero{font-size:30px;margin-top:8px}
+.mini .hero small{font-size:14px}
+.mini p.sum{font-size:14px}
+.mini pre.eq{margin-top:12px;font-size:12.5px}
+.obars{display:flex;flex-direction:column;gap:12px}
+.orow{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 9ch;gap:12px;align-items:center}
+.orow .name{font-size:14px;color:var(--ink-2)}
+.ohead{font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.obar{display:flex;gap:2px;height:28px;border-radius:0 4px 4px 0;overflow:hidden}
+.oseg{flex:0 0 0;min-width:0;cursor:default}
+.oseg.nb{background:var(--hair-2)}
+.oseg.safe{background:var(--accent)}
+.oseg.cat{background:var(--bad-fill)}
+.oseg:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.obar.dim .oseg:not(.hot){opacity:.45}
+@media (prefers-reduced-motion:no-preference){.oseg{transition:flex-grow .18s ease,opacity .15s ease}}
+.oval{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 9ch;gap:12px}
+.axis .ticks{position:relative;height:16px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.axis .ticks span:first-child{transform:none}
+.axis .ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.sw.nb{background:var(--hair-2)}.sw.safe{background:var(--accent)}.sw.cat{background:var(--bad-fill)}
+.readout{min-height:1.4em;font-size:13px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.share-fb{font-size:13px;color:var(--ink-2)}
+.share-fb code{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:2px 6px;border-radius:4px;word-break:break-all;user-select:all}
+pre.eq{font-family:var(--mono);font-size:13px;line-height:1.7;margin:0;white-space:pre;overflow-x:auto;color:var(--ink-2)}
+pre.eq b{font-weight:500;color:var(--ink)}
+pre.eq .ok{color:var(--good);font-weight:600}
+pre.eq .no{color:var(--bad);font-weight:600}
+.be{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.be li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font-size:14px}
+.be .sym{align-self:center}
+.be .lim{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.assume{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;counter-reset:a}
+.assume li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:14px;color:var(--ink-2);max-width:72ch}
+.assume li::before{counter-increment:a;content:counter(a);font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.assume b{color:var(--ink);font-weight:500}
+.sub{font-size:13px;color:var(--muted);margin-top:8px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:6px;max-width:78ch}
+footer a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/">← Adam Kruger</a>
+    <span class="kicker brand">The Alignment Bet</span>
+    <h1 id="h1">Does trying to solve alignment lower or raise the odds of catastrophe?</h1>
+    <p class="lede">Alignment work only lowers the odds of catastrophe if it cuts the danger of a superintelligence by more than it raises the odds we build one. It opens on Adam’s view. Move the sliders to set your own, see where you differ, and share a link to yours.</p>
+    <p class="notice placeholder" id="ph" hidden>Preview only: the numbers in "Adam's view" are placeholders, not Adam's view yet.</p>
+    <p class="notice">The model and page were built with Claude (Fable 5.1 in September 2026, revised with Opus 5.5 in December 2026). AI-generated, may contain errors, and not a source of truth. The model is a deliberate simplification, so read the assumptions at the bottom before relying on it. The numbers in “Adam’s view” are my own personal views, not my employer’s.</p>
+  </header>
+
+  <div class="strip" id="strip" aria-hidden="true">
+    <div><span class="strip-label">Catastrophe only</span><span class="strip-val even" id="s1"></span></div>
+    <div><span class="strip-label">Benefits counted</span><span class="strip-val even" id="s2"></span></div>
+    <a class="strip-link" href="#results">Details ↓</a>
+  </div>
+
+  <div class="grid">
+    <section class="stack" aria-label="Inputs">
+      <div class="views">
+        <div class="views-row" role="group" aria-label="Views">
+          <button type="button" id="adambtn" aria-pressed="false">Adam's view</button>
+          <button type="button" id="minebtn" aria-pressed="false" hidden>Your view</button>
+          <button type="button" id="copy">Copy link</button>
+        </div>
+        <p class="share-fb" id="sharefb" hidden></p>
+        <p class="view-desc" id="vdesc" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend><h2>Will we build it?</h2></legend>
+          <div class="lever">
+            <div class="lever-head"><label for="b0">We build ASI even without an alignment breakthrough</label><span class="sym">b₀</span><span class="adam" id="b0a" hidden></span><output class="val" for="b0" id="b0v"></output></div>
+            <input type="range" id="b0" min="0" max="100" step="1" value="50">
+            <p class="hint">Labs and states racing ahead despite visible misalignment lives here. The higher you set this, the less a breakthrough changes what gets built.</p>
+          </div>
+          <div class="lever">
+            <div class="lever-head"><label for="b1">We build ASI after a breakthrough that looks real</label><span class="sym">b₁</span><span class="adam" id="b1a" hidden></span><output class="val" for="b1" id="b1v"></output></div>
+            <input type="range" id="b1" min="0" max="100" step="1" value="90">
+            <p class="hint">The brake-release effect. Whether the breakthrough is actually real does not matter here, only that it looks real to the people deciding.</p>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend><h2>How dangerous is it once built?</h2></legend>
+          <div class="lever">
+            <div class="lever-head"><label for="c0">Catastrophe, given ASI built on current-style models</label><span class="sym">c₀</span><span class="adam" id="c0a" hidden></span><output class="val" for="c0" id="c0v"></output></div>
+            <input type="range" id="c0" min="0" max="100" step="1" value="70">
+          </div>
+          <div class="lever">
+            <div class="lever-head"><label for="c1">Catastrophe, given an ASI that is actually aligned</label><span class="sym">c₁</span><span class="adam" id="c1a" hidden></span><output class="val" for="c1" id="c1v"></output></div>
+            <input type="range" id="c1" min="0" max="100" step="1" value="25">
+            <p class="hint">Extreme power concentration, catastrophic accidents, misuse. Everything that can still go wrong when the system does what its builders want.</p>
+          </div>
+          <div class="lever">
+            <div class="lever-head"><label for="cs">Catastrophe, given an ASI that only looks aligned</label><span class="sym">c<sub>s</sub></span><span class="adam" id="csa" hidden></span><output class="val" for="cs" id="csv"></output></div>
+            <input type="range" id="cs" min="0" max="100" step="1" value="70">
+            <label class="tie"><input type="checkbox" id="tie" checked> Same as current-style models (c₀)</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend><h2>Does the breakthrough hold?</h2></legend>
+          <div class="lever">
+            <div class="lever-head"><label for="q">A breakthrough that looks real is actually real</label><span class="sym">q</span><span class="adam" id="qa" hidden></span><output class="val" for="q" id="qv"></output></div>
+            <input type="range" id="q" min="0" max="100" step="1" value="60">
+            <p class="hint">The deceptive-alignment discount. At 100% every apparent breakthrough is genuine. Lower values push part of the breakthrough world back toward c<sub>s</sub>.</p>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend><h2>Does research produce a breakthrough?</h2></legend>
+          <div class="lever">
+            <div class="lever-head"><label for="s">Chance that alignment research yields something that looks like a breakthrough</label><span class="sym">s</span><span class="adam" id="sa" hidden></span><output class="val" for="s" id="sv"></output></div>
+            <input type="range" id="s" min="0" max="100" step="1" value="80">
+            <p class="hint">Real or merely convincing, since q sorts that out. Asking whether the field should do alignment at all? Set this high. Asking about one funder's marginal grant? Use the extra chance that grant adds. This only scales the result; it never flips it.</p>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend><h2>Do the benefits outweigh the risk?</h2></legend>
+          <p class="intro">The first verdict counts only catastrophe. Some argue a safe ASI's benefits (cures, prosperity) are worth some extinction risk. Say how much risk, and the second verdict card re-runs the bet with those benefits included.</p>
+          <div class="lever">
+            <div class="lever-head"><label for="x">Highest extinction risk you would accept in exchange for a safe ASI otherwise</label><span class="sym">x</span><span class="adam" id="xa" hidden></span><output class="val" for="x" id="xv"></output></div>
+            <input type="range" id="x" min="0" max="50" step="1" value="0">
+            <p class="hint">Picture a one-time gamble: x chance of extinction, otherwise a safe ASI. 0% means no benefit justifies any extinction risk. 10% means you would take a 90/10 gamble over never building. If you think the benefits mostly arrive anyway and ASI only speeds them up, keep this low.</p>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="stack sticky" id="results" aria-label="Results" aria-live="polite">
+      <div class="card verdict even" id="verdict">
+        <span class="scope">Catastrophe only</span>
+        <span class="tag" id="tag"></span>
+        <div class="hero" id="hero"></div>
+        <p class="sum" id="sum"></p>
+        <p class="cmp" id="cmp" hidden></p>
+      </div>
+
+      <div class="card verdict mini even" id="upside">
+        <span class="scope">Benefits counted</span>
+        <span class="tag" id="utag"></span>
+        <div class="hero" id="uhero"></div>
+        <p class="sum" id="usum"></p>
+        <pre class="eq" id="ueq" hidden></pre>
+        <p class="cmp" id="ucmp" hidden></p>
+      </div>
+
+      <div class="card">
+        <span class="kicker">What happens in each world</span>
+        <h2 class="claim" id="mech"></h2>
+        <p class="sub" style="margin-top:6px;margin-bottom:14px">Each bar splits all outcomes into not built, built without catastrophe, and built with catastrophe. Hover or tap a segment for its arithmetic.</p>
+        <div class="obars">
+          <div class="orow"><div></div><div></div><div class="ohead">catastrophe</div></div>
+          <div class="orow"><div class="name">No breakthrough</div><div class="obar" data-k="r0" role="img" id="obar-r0"><div class="oseg nb" data-p="nb" tabindex="0"></div><div class="oseg safe" data-p="safe" tabindex="0"></div><div class="oseg cat" data-p="cat" tabindex="0"></div></div><div class="oval" id="oval-r0"></div></div>
+          <div class="orow"><div class="name">Breakthrough</div><div class="obar" data-k="r1" role="img" id="obar-r1"><div class="oseg nb" data-p="nb" tabindex="0"></div><div class="oseg safe" data-p="safe" tabindex="0"></div><div class="oseg cat" data-p="cat" tabindex="0"></div></div><div class="oval" id="oval-r1"></div></div>
+          <div class="orow"><div class="name">If we try</div><div class="obar" data-k="rt" role="img" id="obar-rt"><div class="oseg nb" data-p="nb" tabindex="0"></div><div class="oseg safe" data-p="safe" tabindex="0"></div><div class="oseg cat" data-p="cat" tabindex="0"></div></div><div class="oval" id="oval-rt"></div></div>
+          <div class="axis"><div></div><div class="ticks"><span>0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div><div></div></div>
+        </div>
+        <div class="legend"><span><i class="sw nb"></i>Not built</span><span><i class="sw safe"></i>Built, no catastrophe</span><span><i class="sw cat"></i>Built, catastrophe</span></div>
+        <p class="readout" id="readout" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="extras">
+    <div class="card">
+      <h2>The arithmetic</h2>
+      <pre class="eq" id="eq" style="margin-top:12px"></pre>
+    </div>
+    <div class="card">
+      <span class="kicker">Break-even, holding everything else fixed</span>
+      <h2 class="claim" id="beclaim"></h2>
+      <ul class="be" id="be" style="margin-top:14px"></ul>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:28px">
+    <h2>Assumptions this model makes</h2>
+    <ol class="assume" style="margin-top:12px">
+      <li><span><b>By default the objective is to minimise the probability of catastrophe.</b> The risk-tolerance lever (x) is the only place the benefits of a superintelligence enter. It converts the extinction risk you would accept for a safe ASI into that ASI’s value, priced in units of one catastrophe: β = x / (1 − x).</span></li>
+      <li><span><b>Not building ASI carries no catastrophe risk from this source,</b> and ASI's ability to avert other existential risks is treated as negligible.</span></li>
+      <li><span><b>"Build" is a single yes-or-no event.</b> There is no timing, no partial deployment, no second try.</span></li>
+      <li><span><b>"Someone else builds it anyway" lives inside b₀.</b> "Someone else finds the breakthrough anyway" lives inside s, which is why s is the marginal change from our effort.</span></li>
+      <li><span><b>The appearance of a breakthrough drives the build decision (b₁); whether it is real drives the outcome (q).</b> A breakthrough that only looks real leads to an ASI with catastrophe probability c<sub>s</sub>.</span></li>
+      <li><span><b>Alignment work has no other side effects.</b> Dual-use spillovers, a false sense of security beyond q, and effects on capabilities research are not modelled.</span></li>
+    </ol>
+    <p class="sub">Expected catastrophe with no breakthrough is b₀·c₀. With a breakthrough it is b₁·[q·c₁ + (1−q)·c<sub>s</sub>]. Trying lands you s of the way from the first to the second. Alignment work helps exactly when b₁·[q·c₁ + (1−q)·c<sub>s</sub>] &lt; b₀·c₀, which rearranges to the ratio test shown above. With benefits counted, a built ASI that avoids catastrophe scores +β and one that causes it scores −1, where β = x / (1 − x) is the value implied by your risk tolerance. Alignment then helps when β × (extra chance of a safe ASI) exceeds the extra expected catastrophe.</p>
+  </section>
+
+  <footer>
+    <span>Your sliders are saved in this browser whenever you move them, and "Your view" brings them back. The "Copy link" button makes a link that opens the page at whatever sliders you are looking at. Opening a link never changes your saved view unless you move a slider.</span>
+    <span>I update “Adam’s view” by hand as my thinking changes. These are my personal views, not my employer’s.</span>
+    <span>AI-generated with Claude (Fable 5.1, 2026-09-23; revised with Opus 5.5, 2026-12-21). May contain errors and is not a source of truth. Verify the reasoning before citing it. <a href="/">More side projects</a></span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // Adam's view, newest last. To update it, add an entry with today's date and the
+  // numbers from the page's "Copy link" button (#v1-b0-b1-c0-c1-cs-q-s-x-tie).
+  // Older entries stay and show as "Earlier versions".
+  var ADAM_VIEWS=[
+    {date:'2026-12-21',v:{b0:25,b1:75,c0:75,c1:50,cs:75,q:50,s:80,x:1,tie:true}}
+  ];
+  var ADAM=ADAM_VIEWS[ADAM_VIEWS.length-1];
+
+  var ids=['b0','b1','c0','c1','cs','q','s','x'];
+  var el={};ids.forEach(function(k){el[k]=document.getElementById(k)});
+  var tie=document.getElementById('tie');
+  var MAX={b0:100,b1:100,c0:100,c1:100,cs:100,q:100,s:100,x:50};
+  var KEY='alignment-bet-mine-v1';
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var eps=1e-9;
+
+  function fmtDate(d){var p=d.split('-');return MONTHS[+p[1]-1]+' '+(+p[2])+', '+p[0]}
+  function fmtMonth(d){var p=d.split('-');return MONTHS[+p[1]-1].slice(0,3)+' '+p[0]}
+  function pct(x){return (x*100).toFixed(1)+'%'}
+  function pct0(x){return Math.round(x*100)+'%'}
+  function pts(x){return (Math.abs(x)*100).toFixed(1)}
+  function r3(x){return x.toFixed(3)}
+  function r2(x){return x.toFixed(2)}
+  function sgn3(x){return (x<0?'−':'+')+Math.abs(x).toFixed(3)}
+  function sp(x){return (x<0?'− ':'+ ')+Math.abs(x).toFixed(3)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  // A view is {b0..x in whole percents, tie}. When tie is on, c_s follows c0.
+  function eff(o,k){return k==='cs'&&o.tie?o.c0:o[k]}
+  function same(a,b){return !!a&&!!b&&ids.every(function(k){return eff(a,k)===eff(b,k)})}
+  function valid(o){
+    if(!o||typeof o!=='object')return null;var r={};
+    for(var i=0;i<ids.length;i++){var n=o[ids[i]];if(typeof n!=='number'||!(n>=0&&n<=MAX[ids[i]])||Math.round(n)!==n)return null;r[ids[i]]=n}
+    r.tie=!!o.tie;return r;
+  }
+  function encode(o){return 'v1-'+ids.map(function(k){return o[k]}).join('-')+'-'+(o.tie?1:0)}
+  function decode(h){
+    h=(h||'').replace(/^#/,'');
+    if(h==='adam')return Object.assign({},ADAM.v);
+    var p=h.split('-');if(p[0]!=='v1'||p.length!==ids.length+2)return null;
+    var o={};for(var i=0;i<ids.length;i++){if(!/^\d+$/.test(p[i+1]))return null;var n=Number(p[i+1]);if(n>MAX[ids[i]])return null;o[ids[i]]=n}
+    var t=p[ids.length+1];if(t!=='0'&&t!=='1')return null;o.tie=t==='1';return o;
+  }
+
+  function model(o){
+    var v={};ids.forEach(function(k){v[k]=eff(o,k)/100});
+    var c1eff=v.q*v.c1+(1-v.q)*v.cs;
+    var R0=v.b0*v.c0,R1=v.b1*c1eff,Rt=R0-v.s*(R0-R1);
+    var X=v.x,B=X<1?X/(1-X):Infinity;
+    var safe0=v.b0*(1-v.c0),safe1=v.b1*(1-c1eff);
+    var dSafe=safe1-safe0,D=R1-R0,dEV=B*dSafe-D;
+    return {v:v,c1eff:c1eff,R0:R0,R1:R1,Rt:Rt,delta:R0-R1,gain:R0-Rt,X:X,B:B,safe0:safe0,safe1:safe1,dSafe:dSafe,D:D,dEV:dEV,tryEV:v.s*dEV};
+  }
+  function cState(m){return m.delta>eps?'good':(m.delta<-eps?'bad':'even')}
+  function uState(m){return m.X<eps?'even':(m.tryEV>eps?'good':(m.tryEV<-eps?'bad':'even'))}
+
+  function cur(){var o={};ids.forEach(function(k){o[k]=Number(el[k].value)});o.tie=tie.checked;return o}
+  function apply(p){ids.forEach(function(k){if(p[k]!=null)el[k].value=p[k]});if(p.tie!=null)tie.checked=p.tie}
+
+  // Your view lives in this browser and is written only when you move a slider.
+  var mine=null,fromLink=false,editedLink=false;
+  function loadMine(){try{var s=localStorage.getItem(KEY);return s?valid(JSON.parse(s)):null}catch(e){return null}}
+  function saveMine(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}}
+  function clearHash(){if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+
+  function mode(c){
+    if(same(c,ADAM.v))return {k:'adam',d:ADAM};
+    for(var i=ADAM_VIEWS.length-2;i>=0;i--)if(same(c,ADAM_VIEWS[i].v))return {k:'adamOld',d:ADAM_VIEWS[i]};
+    if(mine&&same(c,mine))return {k:'yours'};
+    if(fromLink&&!editedLink)return {k:'shared'};
+    return {k:'yours'};
+  }
+
+  function limitText(kind,val){
+    if(isNaN(val))return 'does not matter at these settings';
+    if(kind==='below'){if(val>=1)return 'any value works';if(val<=0)return 'no value works';return 'must be below '+pct(val)}
+    if(val<=0)return 'any value works';if(val>1)return 'no value works';return 'must be above '+pct(val);
+  }
+  function setState(card,state){card.classList.remove('good','bad','even');card.classList.add(state)}
+
+  var segText={},copyLabel='Copy link',copying=false;
+  function render(){
+    if(tie.checked){el.cs.value=el.c0.value;el.cs.disabled=true}else{el.cs.disabled=false}
+    var c=cur(),m=model(c),v=m.v,md=mode(c),A=model(ADAM.v);
+    ids.forEach(function(k){
+      document.getElementById(k==='cs'?'csv':k+'v').textContent=pct0(v[k]);
+      var chip=document.getElementById(k+'a'),av=eff(ADAM.v,k);
+      chip.hidden=eff(c,k)===av;chip.textContent='Adam '+av+'%';
+    });
+
+    // catastrophe-only verdict
+    var vd=document.getElementById('verdict'),tag=document.getElementById('tag'),hero=document.getElementById('hero'),sum=document.getElementById('sum');
+    var cs=cState(m);setState(vd,cs);
+    if(cs==='good'){
+      tag.textContent='▼ Trying to solve alignment reduces expected catastrophe';
+      hero.innerHTML='−'+pts(m.gain)+' pts<small>from '+pct(m.R0)+' to '+pct(m.Rt)+'</small>';
+      sum.textContent='A breakthrough would take expected catastrophe from '+pct(m.R0)+' to '+pct(m.R1)+'. Weighted by how much our effort raises the odds of getting one, trying lowers it by '+pts(m.gain)+' percentage points.';
+    }else if(cs==='bad'){
+      tag.textContent='▲ Trying to solve alignment increases expected catastrophe';
+      hero.innerHTML='+'+pts(m.gain)+' pts<small>from '+pct(m.R0)+' to '+pct(m.Rt)+'</small>';
+      sum.textContent='A breakthrough would take expected catastrophe from '+pct(m.R0)+' to '+pct(m.R1)+'. The brake it releases outweighs the safety it adds, so trying raises expected catastrophe by '+pts(m.gain)+' percentage points.';
+    }else{
+      tag.textContent='■ It is a wash';
+      hero.innerHTML='0.0 pts<small>'+pct(m.R0)+' either way</small>';
+      sum.textContent='The safety gained from a breakthrough exactly offsets the extra chance of building. Nudge any slider to break the tie.';
+    }
+
+    // benefits counted: a built ASI scores −1 on catastrophe, +β when safe, with β = x/(1−x)
+    var up=document.getElementById('upside'),utag=document.getElementById('utag'),uhero=document.getElementById('uhero'),usum=document.getElementById('usum'),ueq=document.getElementById('ueq');
+    function xOf(bb){return bb/(1+bb)}
+    var flipTxt;
+    if(Math.abs(m.dSafe)<eps){flipTxt=m.D>eps?'No risk tolerance can flip this: a breakthrough does not raise the chance of a safe ASI here.':'Risk tolerance does not matter here: a breakthrough does not change the chance of a safe ASI.'}
+    else{
+      var xStar=xOf(m.D/m.dSafe);
+      if(m.dSafe>0){flipTxt=(m.D>eps)?'Flip point: the verdict changes once you would accept more than '+pct(xStar)+' extinction risk for a safe ASI otherwise.':'Alignment helps at any risk tolerance: it lowers catastrophe and raises the chance of a safe ASI.'}
+      else{flipTxt=(m.D>eps)?'No risk tolerance can flip this: a breakthrough raises catastrophe and lowers the chance of a safe ASI.':'Alignment helps on catastrophe alone, but turns net harmful once you would accept more than '+pct(xStar)+' extinction risk, because a breakthrough lowers the chance of a safe ASI here.'}
+    }
+    var us=uState(m);setState(up,us);
+    if(m.X<eps){
+      utag.textContent='■ Risk tolerance is 0%, so this matches the first verdict';
+      uhero.innerHTML='';
+      usum.textContent='Set the extinction risk you would accept for a safe ASI to test whether the benefits outweigh the risk. '+flipTxt;
+      ueq.hidden=true;
+    }else{
+      utag.textContent=us==='good'?'▼ Benefits counted, trying to solve alignment is net good':(us==='bad'?'▲ Benefits counted, trying to solve alignment is net harmful':'■ Benefits counted, it is a wash');
+      uhero.innerHTML=(m.tryEV>0?'−':'+')+pts(m.tryEV)+' pts<small>catastrophe-risk equivalent, benefits counted</small>';
+      usum.textContent='Accepting '+pct0(m.X)+' extinction risk for a safe ASI means a safe ASI is worth '+pct(m.B)+' of a catastrophe averted. A breakthrough moves the chance of a safe ASI by '+sp(m.dSafe)+' and expected catastrophe by '+sp(m.D)+'. '+flipTxt;
+      ueq.hidden=false;
+      ueq.innerHTML='β = x / (1 − x) = '+r2(m.X)+' / '+r2(1-m.X)+' = <b>'+r3(m.B)+'</b>\n\n'+
+        'Alignment helps iff  β · Δsafe  &gt;  Δcatastrophe\n'+
+        '                     '+r3(m.B)+' · '+sgn3(m.dSafe)+'  &gt;  '+sgn3(m.D)+'\n'+
+        '                     '+sgn3(m.B*m.dSafe)+'  &gt;  '+sgn3(m.D)+'   '+(m.dEV>eps?'<span class="ok">✓ holds</span>':(m.dEV<-eps?'<span class="no">✗ fails</span>':'= tie'));
+    }
+
+    // Adam's numbers beside yours, whenever you are not looking at Adam's current view
+    var cmp=document.getElementById('cmp'),ucmp=document.getElementById('ucmp');
+    if(md.k==='adam'){cmp.hidden=true;ucmp.hidden=true}
+    else{
+      var ac=cState(A),au=uState(A);
+      cmp.hidden=false;
+      cmp.innerHTML='<b>Adam\u2019s view:</b> '+(ac==='good'?'trying lowers expected catastrophe by '+pts(A.gain)+' pts, from '+pct(A.R0)+' to '+pct(A.Rt)+'.':(ac==='bad'?'trying raises expected catastrophe by '+pts(A.gain)+' pts, from '+pct(A.R0)+' to '+pct(A.Rt)+'.':'it is a wash at '+pct(A.R0)+'.'));
+      ucmp.hidden=false;
+      ucmp.innerHTML='<b>Adam\u2019s view:</b> '+(A.X<eps?'0% risk tolerance, so the benefits-counted verdict matches the first.':'accepting '+pct0(A.X)+' extinction risk, trying is '+(au==='good'?'net good by '+pts(A.tryEV)+' pts.':(au==='bad'?'net harmful by '+pts(A.tryEV)+' pts.':'a wash.')));
+    }
+
+    // live headline
+    var who={adam:'In Adam\u2019s view',adamOld:'In Adam\u2019s view as of '+(md.d?fmtMonth(md.d.date):''),shared:'In this shared view',yours:'In your view'}[md.k];
+    var tail;
+    if(cs==='good')tail='<span class="good">lowers</span> expected catastrophe by <span class="n good">'+pts(m.gain)+' points</span>.';
+    else if(cs==='bad')tail='<span class="bad">raises</span> expected catastrophe by <span class="n bad">'+pts(m.gain)+' points</span>.';
+    else tail='<span class="even">leaves</span> expected catastrophe <span class="even">unchanged</span>.';
+    var utail=m.X<eps?'':(us==='good'?' With benefits counted, it is <span class="good">net good</span>.':(us==='bad'?' With benefits counted, it is <span class="bad">net harmful</span>.':' With benefits counted, it is a wash.'));
+    document.getElementById('h1').innerHTML=who+', trying to solve alignment '+tail+utail;
+
+    // what you are looking at, and the buttons that switch views
+    var desc;
+    if(md.k==='adam'){
+      desc='<b>Adam\u2019s view</b>, last updated '+fmtDate(ADAM.date)+'. Move any slider to set your own. Wherever yours differs, Adam\u2019s number appears beside the slider.';
+      if(ADAM.note)desc+=' '+esc(ADAM.note);
+      if(ADAM_VIEWS.length>1)desc+=' Earlier versions: '+ADAM_VIEWS.slice(0,-1).reverse().map(function(a){return '<a href="#'+encode(a.v)+'">'+fmtMonth(a.date)+'</a>'}).join(', ')+'.';
+    }else if(md.k==='adamOld'){
+      desc='<b>Adam\u2019s view as of '+fmtDate(md.d.date)+'.</b> It has changed since: the blue numbers beside the sliders are Adam\u2019s current view.';
+    }else if(md.k==='shared'){
+      desc='<b>A shared view.</b> Someone sent you these settings. Adam\u2019s numbers appear beside the sliders where they differ. Move a slider to make it your own.';
+    }else{
+      desc='<b>Your view.</b> Adam\u2019s numbers appear beside the sliders where they differ. "Copy link to your view" gives you a link to share.';
+    }
+    document.getElementById('vdesc').innerHTML=desc;
+    copyLabel={adam:'Copy link to Adam\u2019s view',adamOld:'Copy link to this view',shared:'Copy link to this view',yours:'Copy link to your view'}[md.k];
+    if(!copying)document.getElementById('copy').textContent=copyLabel;
+    var ab=document.getElementById('adambtn'),mb=document.getElementById('minebtn');
+    ab.setAttribute('aria-pressed',md.k==='adam'?'true':'false');
+    mb.hidden=!mine||same(mine,ADAM.v);
+    mb.setAttribute('aria-pressed',mine&&same(c,mine)?'true':'false');
+
+    // mechanism heading: the brake release against the safety gain
+    var dB=(v.b1-v.b0)*100,dC=(v.c0-m.c1eff)*100;
+    function clause(d,upw,down,sameTxt){if(Math.abs(d)<0.05)return sameTxt;var a=Math.abs(d),t=Math.abs(a-Math.round(a))<0.05?String(Math.round(a)):a.toFixed(1);return '<span class="n">'+t+' pts</span> '+(d>0?upw:down)}
+    document.getElementById('mech').innerHTML='A breakthrough makes building '+clause(dB,'more likely','less likely','no more or less likely')+' and a built ASI '+clause(dC,'safer','more dangerous','no safer')+'.';
+
+    // sticky summary strip (narrow layouts)
+    var s1=document.getElementById('s1'),s2=document.getElementById('s2');
+    s1.className='strip-val '+cs;
+    s1.textContent=(cs==='good'?'▼ −':(cs==='bad'?'▲ +':'■ '))+pts(m.gain)+' pts';
+    s2.className='strip-val '+us;
+    s2.textContent=m.X<eps?'same (x = 0%)':((us==='good'?'▼ −':(us==='bad'?'▲ +':'■ '))+pts(m.tryEV)+' pts');
+
+    // outcome stacks: every world splits into not built / built and safe / built and catastrophe
+    var bT=(1-v.s)*v.b0+v.s*v.b1;
+    var worlds={
+      r0:{name:'No breakthrough',nb:1-v.b0,safe:m.safe0,cat:m.R0,
+          f:{nb:'1 − b₀ = 1 − '+r2(v.b0),safe:'b₀ · (1 − c₀) = '+r2(v.b0)+' · '+r2(1-v.c0),cat:'b₀ · c₀ = '+r2(v.b0)+' · '+r2(v.c0)}},
+      r1:{name:'Breakthrough',nb:1-v.b1,safe:m.safe1,cat:m.R1,
+          f:{nb:'1 − b₁ = 1 − '+r2(v.b1),safe:'b₁ · (1 − c₁eff) = '+r2(v.b1)+' · '+r3(1-m.c1eff),cat:'b₁ · c₁eff = '+r2(v.b1)+' · '+r3(m.c1eff)}},
+      rt:{name:'If we try',nb:1-bT,safe:bT-m.Rt,cat:m.Rt,
+          f:{nb:'(1 − s) · '+pct(1-v.b0)+' + s · '+pct(1-v.b1),safe:'(1 − s) · '+pct(m.safe0)+' + s · '+pct(m.safe1),cat:'(1 − s) · '+pct(m.R0)+' + s · '+pct(m.R1)}}
+    };
+    var partName={nb:'Not built',safe:'Built, no catastrophe',cat:'Built, catastrophe'};
+    segText={};
+    Object.keys(worlds).forEach(function(k){
+      var w=worlds[k],parts=[];
+      ['nb','safe','cat'].forEach(function(p){
+        var e=document.querySelector('.obar[data-k="'+k+'"] .oseg.'+p);
+        var val=Math.max(0,Math.min(1,w[p]));
+        e.hidden=val<0.0005;e.style.flexGrow=val;
+        e.setAttribute('aria-label',w.name+', '+partName[p].toLowerCase()+': '+pct(val));
+        segText[k+p]=w.name+' · '+partName[p]+': '+w.f[p]+' = '+pct(val);
+        parts.push(partName[p].toLowerCase()+' '+pct(val));
+      });
+      document.getElementById('obar-'+k).setAttribute('aria-label',w.name+': '+parts.join(', '));
+      document.getElementById('oval-'+k).textContent=pct(w.cat);
+    });
+
+    // equation
+    var lhs=v.c0>0?m.c1eff/v.c0:NaN,rhs=v.b1>0?v.b0/v.b1:NaN,test;
+    if(isNaN(lhs)||isNaN(rhs))test='<span class="no">undefined (a divisor is zero)</span>';
+    else test=(lhs<rhs)?'<span class="ok">✓ holds</span>':(lhs>rhs?'<span class="no">✗ fails</span>':'<span>= tie</span>');
+    document.getElementById('eq').innerHTML=
+      'Effective danger of a "breakthrough" ASI\n'+
+      '  q·c₁ + (1−q)·c<sub>s</sub>  = '+r2(v.q)+'·'+r2(v.c1)+' + '+r2(1-v.q)+'·'+r2(v.cs)+'  = <b>'+r3(m.c1eff)+'</b>\n\n'+
+      'Expected catastrophe\n'+
+      '  no breakthrough   b₀ · c₀              = '+r2(v.b0)+' · '+r2(v.c0)+'   = <b>'+r3(m.R0)+'</b>\n'+
+      '  breakthrough      b₁ · c₁<sub>eff</sub>           = '+r2(v.b1)+' · '+r3(m.c1eff)+'  = <b>'+r3(m.R1)+'</b>\n'+
+      '  if we try         R₀ − s · (R₀ − R₁)   = '+r3(m.R0)+' − '+r2(v.s)+' · ('+r3(m.delta)+')  = <b>'+r3(m.Rt)+'</b>\n\n'+
+      'Alignment helps iff   c₁<sub>eff</sub> / c₀  &lt;  b₀ / b₁\n'+
+      '                      '+(isNaN(lhs)?'  n/a':r3(lhs))+'  &lt;  '+(isNaN(rhs)?'n/a':r3(rhs))+'    '+test;
+
+    // break-even
+    var T=v.b1>0?v.c0*v.b0/v.b1:NaN;
+    var c1star=v.q>0?(T-(1-v.q)*v.cs)/v.q:NaN;
+    var b1star=m.c1eff>0?v.b0*v.c0/m.c1eff:Infinity;
+    var b0star=v.c0>0?v.b1*m.c1eff/v.c0:Infinity;
+    var qText;
+    if(Math.abs(v.c1-v.cs)<1e-12||isNaN(T))qText='does not matter at these settings';
+    else if(v.c1<v.cs)qText=limitText('above',(v.cs-T)/(v.cs-v.c1));
+    else qText=limitText('below',(T-v.cs)/(v.c1-v.cs));
+    var rows=[
+      ['c₁','Catastrophe given an actually aligned ASI',limitText('below',c1star)],
+      ['b₁','Chance we build after an apparent breakthrough',limitText('below',b1star)],
+      ['b₀','Chance we build with no breakthrough',limitText('above',b0star)],
+      ['q','Chance an apparent breakthrough is real',qText]
+    ];
+    var bcT;
+    if(isNaN(c1star))bcT='Break-even is undefined here because q or b₁ is zero.';
+    else if(Math.abs(m.delta)<=eps)bcT='These settings sit exactly at the break-even point.';
+    else if(m.delta>eps)bcT=c1star>=1?'Alignment helps here at any value of c₁.':'Alignment keeps helping until c₁ rises above <span class="n">'+pct(c1star)+'</span>.';
+    else bcT=c1star<=0?'No value of c₁ makes alignment help here.':'Alignment starts helping once c₁ falls below <span class="n">'+pct(c1star)+'</span>.';
+    document.getElementById('beclaim').innerHTML=bcT;
+    document.getElementById('be').innerHTML=rows.map(function(r){return '<li><span class="sym">'+r[0]+'</span><span>'+r[1]+' <span class="lim">'+r[2]+'</span></span></li>'}).join('');
+  }
+
+  document.getElementById('adambtn').addEventListener('click',function(){apply(ADAM.v);fromLink=false;clearHash();render()});
+  document.getElementById('minebtn').addEventListener('click',function(){if(mine){apply(mine);fromLink=false;clearHash();render()}});
+
+  var readout=document.getElementById('readout');
+  document.querySelectorAll('.oseg').forEach(function(e){
+    var bar=e.parentNode,k=bar.dataset.k,p=e.dataset.p;
+    function on(){readout.textContent=segText[k+p]||'';bar.classList.add('dim');e.classList.add('hot')}
+    function off(){readout.textContent='';bar.classList.remove('dim');e.classList.remove('hot')}
+    e.addEventListener('mouseenter',on);e.addEventListener('mouseleave',off);
+    e.addEventListener('focus',on);e.addEventListener('blur',off);
+    e.addEventListener('click',on);
+  });
+
+  var copyBtn=document.getElementById('copy'),fb=document.getElementById('sharefb'),copyT;
+  copyBtn.addEventListener('click',function(){
+    var url=location.href.split('#')[0]+'#'+encode(cur());
+    function done(){fb.hidden=true;copying=true;copyBtn.textContent='Link copied';clearTimeout(copyT);copyT=setTimeout(function(){copying=false;copyBtn.textContent=copyLabel},1800)}
+    function fail(){fb.hidden=false;fb.innerHTML='Copy this link: <code>'+esc(url)+'</code>'}
+    try{navigator.clipboard.writeText(url).then(done,fail)}catch(err){fail()}
+  });
+
+  function edit(){if(fromLink)editedLink=true;render();mine=cur();saveMine();render()}
+  ids.forEach(function(k){el[k].addEventListener('input',edit)});
+  tie.addEventListener('change',edit);
+
+  function fromHash(){var o=decode(location.hash);if(!o)return false;apply(o);fromLink=location.hash!=='#adam';editedLink=false;return true}
+  if(ADAM.placeholder)document.getElementById('ph').hidden=false;
+  mine=loadMine();
+  if(!fromHash())apply(ADAM.v);
+  render();
+  window.addEventListener('hashchange',function(){if(fromHash())render()});
+})();
+</script>
+</body>
+</html>
