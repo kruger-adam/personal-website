@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharing Claude sessions publicly, and building this page | Claude Sessions | Adam Kruger</title>
+  <meta name="description" content="Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.">
+  <link rel="canonical" href="https://adamkruger.vercel.app/sessions/claude-sessions-setup/">
+  <meta property="og:title" content="Sharing Claude sessions publicly, and building this page | Claude Sessions | Adam Kruger">
+  <meta property="og:description" content="Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.">
+  <meta property="og:url" content="https://adamkruger.vercel.app/sessions/claude-sessions-setup/">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/sessions/sessions.css">
+</head>
+<body>
+<header class="header scrolled">
+    <nav class="nav">
+      <a href="/" class="logo">Adam Kruger</a>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/#projects">Work</a></li>
+        <li><a href="/#side-projects">Side Projects</a></li>
+        <li><a href="/sessions/">Claude Sessions</a></li>
+        <li><a href="/#podcast-history">Listening</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+<main class="session-page">
+<a class="back" href="/sessions/">← All Claude sessions</a>
+<h1>Sharing Claude sessions publicly, and building this page</h1>
+<p class="session-meta">December 21, 2026 · Claude Opus 5.5 · Extra high effort · 7 prompts</p>
+<div class="topics"><a class="topic" href="/sessions/?topic=Claude Code">Claude Code</a><a class="topic" href="/sessions/?topic=Publishing">Publishing</a><a class="topic" href="/sessions/?topic=Privacy">Privacy</a><a class="topic" href="/sessions/?topic=Meta">Meta</a></div>
+<div class="summary"><div class="label">Summary (written by Claude)</div><p>Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.</p></div>
+<p class="ai-notice">This is a copy of the conversation from Claude Code's session file: my prompts and Claude's replies, unedited except where marked. Tool calls and their raw output are left out.</p>
+<section class="turn turn-user"><div class="who">Adam</div><p>plz search the internet to see if there&#x27;s a public repo / free tool that exists for exporting/sharing select claude chats. I often find there are certain Claude chats I have that I either want to share the transcript with select people, or I want to share the transcript publicly with the internet.</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 4 web searches, 3 helper agents</div><p>Yes, there are a few free options. Which one fits depends on whether it's a claude.ai chat or a Claude Code session, and on the fact that your CG account is on a Team/Enterprise plan.</p>
+<p><strong>claude.ai chats</strong></p>
+<ul>
+<li><strong>Built-in &quot;Share&quot; with specific people:</strong> this works on your CG account. You can share with named coworkers or with everyone at CG. You can share with people outside CG only if a CG admin turned on &quot;Share chats externally,&quot; which is off by default. The shared copy includes the messages and artifacts, but not attached files or raw tool/connector results. You can switch it back to private later.</li>
+<li><strong>Built-in public links:</strong> not available on Team/Enterprise, only on Free, Pro, Max and Ultra. To share a work chat publicly you'd have to export it first.</li>
+<li><strong>Exporting to a file:</strong> browser extensions like Claude Exporter (Chrome) or Claude Chat Exporter (Firefox) save chats as Markdown, HTML or PDF. They're third-party and can read every chat you open, so I'd check with IT before using one on your work account.</li>
+</ul>
+<p><strong>Claude Code sessions</strong></p>
+<ul>
+<li>The built-in <code>/export</code> command only gives plain text.</li>
+<li><strong>claude-code-transcripts</strong> (by Simon Willison, free and open source): you pick a session from a list and get a clean HTML transcript. With <code>--gist</code> it uploads the page through <code>gh</code> and gives you a link. The latest release on PyPI is 0.6 (Jan 2026). Its command for web sessions is broken, but local sessions work.</li>
+<li>Cloud sessions have their own share link, but on your plan only CG people can open it. Anyone with it also sees messages you add later and all tool output, including any credentials that show up.</li>
+</ul>
+<p><strong>Before anything goes public:</strong> none of these exporters remove anything. Scrubbing tools like traces, DataClaw or agentsweep catch secrets and emails by pattern but miss names, so you'd still need to read it yourself. News reports this year also said public claude.ai share links showed up in Google results.</p>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li><strong>CG people:</strong> use the built-in Share (95% confident).</li>
+<li><strong>Public:</strong> run claude-code-transcripts or an extension, read it through, then publish (80% confident). Two things I can't settle from here: whether CG has external sharing on (opening the Share dialog on any chat will show it) and whether CG policy allows posting work chats publicly at all.</li>
+</ul>
+<p>Want me to install claude-code-transcripts and try it on one recent session?</p>
+<p>Sources:</p>
+<ul>
+<li><a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Public links for shared chats</a></li>
+<li><a href="https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people">Share a chat with specific people</a></li>
+<li><a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Share and unshare chats</a></li>
+<li><a href="https://code.claude.com/docs/en/share-sessions">Claude Code: share sessions</a> · <a href="https://code.claude.com/docs/en/commands">commands (/export)</a></li>
+<li><a href="https://github.com/simonw/claude-code-transcripts">claude-code-transcripts (GitHub)</a> · <a href="https://pypi.org/project/claude-code-transcripts/">PyPI</a> · <a href="https://simonwillison.net/2025/Dec/25/claude-code-transcripts/">Simon Willison's writeup</a></li>
+<li><a href="https://chromewebstore.google.com/detail/ifigplgihgdedekfaelihglkhdfogbme">Claude Exporter (Chrome)</a> · <a href="https://addons.mozilla.org/addon/claude-chat-exporter/">Claude Chat Exporter (Firefox)</a> · <a href="https://addons.mozilla.org/addon/claude-exporter/">Claude Exporter (Firefox)</a></li>
+<li><a href="https://github.com/Infatoshi/traces">traces</a> · <a href="https://github.com/banodoco/dataclaw">DataClaw</a> · <a href="https://pypi.org/project/agentsweep/">agentsweep</a></li>
+<li><a href="https://www.androidauthority.com/shared-claude-chats-on-google-search-3691594/">Android Authority on indexed share links</a></li>
+</ul>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>Can we test it out with this session here? Let&#x27;s say I want to share this session with the internet. What do you recommend? What would be the way to do it?</p><p>Let&#x27;s say I wanted to get a list of sessions on my own website and make them searchable and filterable by topic and stuff like that. What&#x27;s the best mechanism for that?</p><p>I think the way I view this is similar to how people have blogs on their website. I think exposing back-and-forth sessions, chatting with Claude, is maybe kind of like a form of blog that would be cool to share publicly. I myself want to do that in some cases, and I can imagine other people might be interested in doing something similar too. </p><p><a href="https://adamkruger.vercel.app/" rel="noopener">https://adamkruger.vercel.app/</a></p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 6 terminal commands</div><p>Rendered this session to HTML locally (nothing published). Now checking what private context leaked into it.</p>
+<div class="tool-note">Claude used 6 terminal commands, 1 file written, 1 web search</div><p>I ran the test locally and nothing was published. A cleaned version of this session is open in your browser now.</p>
+<p><strong>What the test showed</strong></p>
+<ul>
+<li>Simon Willison's claude-code-transcripts tool drops my instructions and memory files, but keeps every tool call and its raw output. For this session that meant it included the names of your private GitHub repos, lines from my private notes about work automations (including a coworker's name and a Slack channel ID), and folder paths on your Mac. It's not safe to post as-is, and its <code>--gist</code> upload would publish all of that.</li>
+<li>So I wrote a small script that keeps only your prompts and my replies. Where I used tools, it shows a one-line note instead (&quot;Claude used: 4 web searches, 3 helper agents&quot;). It also adds an AI-generated note at the top. Its leak check only turned up public URLs.</li>
+<li>Anything I write in my replies ends up in the transcript too. That's why I've described what leaked here without naming any of it.</li>
+</ul>
+<p><strong>How I'd share this session</strong></p>
+<ol>
+<li>Once we're done, I re-run the script so it picks up the later replies.</li>
+<li>You read the whole thing.</li>
+<li>It goes on your site as a page.</li>
+</ol>
+<p>I wouldn't use a gist: it's the raw version, and there's no index page.</p>
+<p><strong>How I'd build the searchable list on your site</strong>
+Your site is plain HTML, CSS and JavaScript with no framework, so I'd keep this simple and static:</p>
+<ul>
+<li><strong>A <code>sessions/</code> folder.</strong> Each session gets a data file (title, date, topics, a short summary, your own note, the conversation) and its own page.</li>
+<li><strong>A sessions index page</strong> with a search box and topic buttons to filter, built from one list file. That's free, fast and findable on Google, with no database or login.</li>
+<li><strong>A &quot;publish this session&quot; Claude Code command</strong> that does the boring parts. It strips the session down, checks for sensitive material, suggests a title and topics, shows you a preview, then commits only after you approve.</li>
+<li><strong>claude.ai chats</strong> would go through the same steps. They'd come from a data export or the built-in Share link instead of a local file.</li>
+</ul>
+<p>On the idea of a &quot;blog made of sessions&quot;: I found tools that each do part of it. Some build a full archive (claude-code-transcripts, weavr), one rewrites sessions into articles (logex), and one makes animated replays (claude-replay). I didn't find one that combines a curated, cleaned, topic-filtered collection. A template other people could copy would fill a real gap.</p>
+<p><strong>Recommendation:</strong> 85% confident in the static setup plus the publish command. Open questions:</p>
+<ul>
+<li><strong>CG policy:</strong> whether you're allowed to publish sessions from your work setup at all. This one mentions CG's plan and IT.</li>
+<li><strong>claude.ai exports:</strong> whether your work claude.ai account lets you export your own chats.</li>
+<li><strong>Your repo is public.</strong> Even pushing a draft branch to GitHub would make the transcript public before you've read it. I'd build everything locally until you approve.</li>
+</ul>
+<p>Files are in the scratchpad:</p>
+<ul>
+<li>Cleaned preview: [local path]</li>
+<li>Raw version from Simon Willison's tool, for comparison: [local path]</li>
+<li>Script: [local path]</li>
+</ul>
+<p>Should I build the sessions page and the publish command in a local copy of your personal-website repo, with this session as the first entry, without pushing anything to GitHub?</p>
+<p>Sources: <a href="https://github.com/simonw/claude-code-transcripts">claude-code-transcripts</a>, <a href="https://docs.rs/crate/weavr/1.1.0">weavr</a>, <a href="https://github.com/imink/logex">logex</a>, <a href="https://dev.to/es617/turning-claude-code-sessions-into-html-replays-4amo">claude-replay</a>, <a href="https://pypi.org/project/claude-session-search/">cc·search</a>, <a href="https://simonwillison.net/2025/Dec/25/claude-code-transcripts/">Simon Willison's writeup</a></p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>I don&#x27;t see why I&#x27;m not allowed to publish it, as long as it doesn&#x27;t include any sensitive information. Feel free to push back, but if it doesn&#x27;t include sensitive information, I would think it&#x27;s fine.</p><p>In terms of whether the account lets me export chats, I&#x27;m not sure what you mean by that. It seems like you were able to create an HTML file of this chat, so correct me if I&#x27;m wrong, but it sounded like it works.</p><p>In terms of it being public, I&#x27;m fine with it being public as long as we&#x27;ve done a check to make sure there&#x27;s nothing sensitive in it. Does that make sense?</p><p>To answer your question, I think building the sessions page makes sense, and having the session as a first entry makes sense. I feel like that&#x27;s kind of cool: this would be the first entry in this blog-style thing on my site, given it&#x27;s about setting up something like this in the first place.</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><p>You're right on all three points, so I'll build it.</p>
+<ul>
+<li><strong>Policy:</strong> I don't know of any CG rule against publishing a non-sensitive session, and your site already says where you work. The check before publishing is what matters, plus the AI-generated label, which the page already has.</li>
+<li><strong>Export:</strong> You're right for Claude Code sessions, because they're saved as files on your Mac. I meant claude.ai web and desktop chats, which aren't saved locally. Those need claude.ai's data export or its Share link, and I'm not sure your work plan lets you run that export. It only matters if you want to post claude.ai chats later.</li>
+<li><strong>Public:</strong> That works. I'll run the check and you'll read the result. Pushing to main deploys to your live site, so I'll ask before that step.</li>
+</ul>
+<p>Starting the build now.</p>
+<div class="tool-note">Claude used 1 terminal command, 3 files read</div><p>The site is plain HTML/CSS/JS, so I'll add a <code>sessions/</code> section generated by one Python script, without bringing in a framework. Writing the script now.</p>
+<div class="tool-note">Claude used 6 terminal commands, 3 files written, 3 files read</div><p>The mobile screenshot shows content cut off on the right. Checking whether that's my CSS or the headless browser's minimum width.</p>
+<div class="tool-note">Claude used 2 terminal commands, 1 file read</div><p>Mobile layout is fine; the earlier cut-off came from the screenshot tool. Now testing search and filters.</p>
+<div class="tool-note">Claude used 1 terminal command</div><p>Search and filters work, including full-text matches from inside the transcript. Last pieces: checking how the site deploys, then writing the reusable &quot;publish a session&quot; skill.</p>
+<div class="tool-note">Claude used 2 terminal commands, 2 files written</div><p>I've built the sessions section with this session as the first entry. It's on a local branch of your site and nothing has been pushed. A preview is open in your browser at http://127.0.0.1:8765/sessions/claude-sessions-setup/.</p>
+<p><strong>What's built</strong></p>
+<ul>
+<li><strong>Sessions list (<code>/sessions/</code>):</strong> a search box that searches the full text of each conversation, topic buttons to filter, and links that keep the filter (e.g. <code>?topic=Privacy</code>). I tested search and filters in a headless browser and checked the layout on desktop and mobile.</li>
+<li><strong>Session page:</strong> shows the date, model, topics, a summary marked as written by Claude, the AI-generated note, and then your prompts and my replies. Where I used tools, a one-line note says what kind.</li>
+<li><strong>Homepage:</strong> a &quot;Claude Sessions&quot; link in the menu and a short section with a button to the list.</li>
+<li><strong>Next time:</strong> saying &quot;publish this session&quot; in any Claude Code session runs the same steps: strip it down, check it, preview it, then wait for your OK.</li>
+</ul>
+<p><strong>Sensitivity check</strong></p>
+<ul>
+<li>The automated check found only public link addresses, and folder paths on your Mac are already shown as &quot;[local path]&quot;.</li>
+<li>I read every turn and found nothing sensitive.</li>
+<li>One thing for you to decide: my first reply says your work Claude account is on a Team/Enterprise plan and mentions CG admins and IT. I'd keep it, since it's general and your site already names CG (80% confident). The alternative is to replace &quot;CG&quot; with &quot;work&quot; in those lines.</li>
+</ul>
+<p><strong>For you to look over:</strong> the title, topics and summary, the one-line intros on the list page and homepage (I wrote them in your voice), and an optional &quot;Adam's note&quot; box at the top of the post. It's empty for now and only shows up if you write something, for example takeaways like your podcast notes.</p>
+<p><strong>Publishing:</strong> I'll refresh the transcript so it includes the rest of this session, rebuild, commit, and push to main. Vercel then puts it live on adamkruger.vercel.app.</p>
+<p>Files:</p>
+<ul>
+<li>Generator script: [local path]</li>
+<li>Session data (title, topics, summary, note): [local path]</li>
+<li>&quot;Publish this session&quot; skill: [local path]</li>
+</ul>
+<p>Once you've read the preview, should I refresh it, keep the CG mentions as they are, and push it to your live site?</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>It looks good. Do you know why, when I open up the Claude session, it says, &quot;AI-generated Claude replies below may contain errors and are no source of truth&quot;? Shown are my prompts and Claude replies, unedited except where marked, left out tool calls, and the raw output. I guess I&#x27;m confused. How is it possible that Claude&#x27;s replies contain errors and aren&#x27;t the source of truth? Isn&#x27;t the source of truth that it&#x27;s based on the transcript, or am I misunderstanding?</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 1 terminal command</div><p>You've got it right. The transcript is an accurate record of what was said. The notice was trying to say something different: what Claude said can still be wrong.</p>
+<ul>
+<li><strong>The record is accurate.</strong> Your prompts and my replies are copied word for word, so the page reliably shows what was said.</li>
+<li><strong>The content can be wrong.</strong> If I got a fact wrong in my reply, like a version number or what a plan includes, the transcript faithfully shows that wrong fact.</li>
+<li><strong>Why it was worded that way:</strong> it came from the CG norm for labeling documents Claude writes. That norm assumes a doc that reads like a source on its own, so &quot;not a source of truth&quot; is confusing on a transcript.</li>
+</ul>
+<p>I reworded it on the local preview (reload the page to see it):</p>
+<blockquote>
+<p>This is an exact copy of the conversation: my prompts and Claude's replies, unedited except where marked. Tool calls and their raw output are left out. Claude's answers can still be wrong, so check anything important against the sources it links.</p>
+</blockquote>
+<p>It still warns readers that my answers can be wrong, without suggesting the transcript itself isn't real.</p>
+<p>Should I refresh the transcript, keep the CG mentions as they are, and push it to your live site?</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>I don&#x27;t think we need to include the line about Claude&#x27;s answers can still be wrong. I think that&#x27;s common sense, no?</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 1 terminal command</div><p>Agreed, and it's removed. The preview now says:</p>
+<blockquote>
+<p>This is an exact copy of the conversation: my prompts and Claude's replies, unedited except where marked. Tool calls and their raw output are left out.</p>
+</blockquote>
+<p>The labeling rule I was following comes from CG's internal communication norms, which are written for internal documents. On your public page, every reply is already marked &quot;Claude&quot; and the model and date are at the top, so readers can tell what's AI-written.</p>
+<p>Should I refresh the transcript, keep the CG mentions as they are, and push it to your live site?</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>Also, is it easy for the page? I like how it shows the date and the number of prompts. It has tags, which is cool, and it says the model, but it doesn&#x27;t show the effort level of the model that was used. Is that easy to include or no?</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><div class="tool-note">Claude used 2 terminal commands</div><p>Yes, it's easy. Claude Code records the effort level on every reply in the session file (this session ran at &quot;xhigh&quot;). Adding it now.</p>
+<div class="tool-note">Claude used 2 terminal commands</div><p>Done. Reload the preview and the header line now reads:</p>
+<blockquote>
+<p>December 21, 2026 · Claude Opus 5.5 · Extra high effort · 6 prompts</p>
+</blockquote>
+<ul>
+<li><strong>How it works:</strong> Claude Code saves the effort level with every reply in the session file, so future sessions pick it up automatically. If the effort changed partway through a session, it shows a range, such as &quot;High to Extra high effort&quot;.</li>
+<li><strong>Refresh:</strong> adding the effort level also pulled in the later parts of this conversation. I re-ran the automated check on them, and it still found nothing sensitive.</li>
+<li><strong>CG mentions:</strong> besides your work Claude plan, the page now also mentions that CG has internal communication norms about labeling AI-written documents. I'd keep both, since they're general and harmless, but it's your call.</li>
+</ul>
+<p>Should I refresh the transcript one last time, keep the CG mentions as they are, and push it to your live site?</p>
+</section>
+<section class="turn turn-user"><div class="who">Adam</div><p>I think refreshing one last time is good, and pushing to the site is good. I guess I wonder: can you tell me what I need to do for future sessions, whether I&#x27;m doing them in the terminal, or I&#x27;m doing them in the Claude desktop app, or I&#x27;m doing it on the Claude mobile app, and whether I&#x27;m using Chat, CoWork, or Code? Will this work for any of them? Is there some sort of very short command I should do that will trigger getting a session posted to the site? Will this work whether I&#x27;m using my work subscription or my personal subscription?</p></section>
+<section class="turn turn-claude"><div class="who">Claude</div><p>Refreshing and pushing next. First I'm checking which Claude apps on your Mac save sessions where this tool can read them, so I can answer the &quot;future sessions&quot; question accurately.</p>
+<div class="tool-note">Claude used 9 terminal commands</div><p>The newest replies hadn't reached the session file when I copied it. Re-copying.</p>
+<div class="tool-note">Claude used 4 terminal commands</div><p>Some of my replies from this turn aren't in the session file as replies (they only show up inside my tool commands). Checking whether earlier turns lost any too.</p>
+<div class="tool-note">Claude used 2 terminal commands</div><p>I haven't pushed yet. The session file only saves my final reply, so for this answer to appear on the page, it has to be the last thing I write this turn. I'll do the final refresh and push as soon as you reply.</p>
+<p>One wording change: the notice now says &quot;a copy of the conversation from Claude Code's session file&quot; instead of &quot;an exact copy&quot;. The file left out a couple of my short progress updates, so &quot;exact&quot; wasn't quite true.</p>
+<p><strong>For future sessions</strong></p>
+<p><strong>The short command:</strong> type <code>/publish-session</code>, or just say &quot;publish this session&quot;, in a Claude Code session in the terminal or in the desktop app's Code tab. You'll get a preview and a summary of the sensitivity check, and nothing goes live until you say yes.</p>
+<table>
+<thead>
+<tr>
+<th>Where the session happened</th>
+<th>Works?</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal (Claude Code)</td>
+<td>Yes</td>
+<td><code>/publish-session</code> in that session</td>
+</tr>
+<tr>
+<td>Desktop app, Code tab</td>
+<td>Yes</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Desktop app, Cowork</td>
+<td>Yes, from the terminal or Code tab</td>
+<td>Run <code>/publish-session</code> there and name the session, e.g. &quot;the Cowork one about X&quot;. Cowork saves sessions on your Mac in the same format. I haven't tried running the command inside Cowork itself.</td>
+</tr>
+<tr>
+<td>Chat (web, desktop or mobile)</td>
+<td>Not yet</td>
+<td>Chat conversations aren't saved on your Mac, so there's nothing to read yet.</td>
+</tr>
+<tr>
+<td>Code on mobile or web (cloud sessions)</td>
+<td>Not yet</td>
+<td>These run in the cloud. Pulling one onto your Mac with <code>claude --teleport</code> should make it publishable, but I haven't tested that.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Older sessions:</strong> the command lists your recent sessions from the terminal, the Code tab and Cowork, with titles, so you can pick one.</li>
+<li><strong>Work vs personal account:</strong> for anything saved on this Mac, it doesn't matter which account you were signed in with, because the tool reads the session files directly. What matters is the machine: the command and your site's code are only on this Mac.</li>
+<li><strong>Chat support:</strong> this is the main gap. Your personal account can make public share links, and the tool could probably read a transcript from one. I'd need to test that with a real link first. Your work account can't make public links, so for work Chat conversations the fallback would be copy-paste.</li>
+<li><strong>One habit:</strong> if you want my last answer in a session to appear on the page, run <code>/publish-session</code> in a new message after that answer.</li>
+</ul>
+<p>Reply with anything, even just &quot;go&quot;, and I'll refresh, push, and send you the live link.</p>
+</section>
+<a class="back" href="/sessions/">← All Claude sessions</a></main>
+<footer class="footer"><p>© 2026 Adam Kruger.</p></footer>
+<script src="/script.js"></script></body></html>

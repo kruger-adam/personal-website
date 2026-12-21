@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Sessions | Adam Kruger</title>
+  <meta name="description" content="Selected conversations with Claude, published like blog posts.">
+  <link rel="canonical" href="https://adamkruger.vercel.app/sessions/">
+  <meta property="og:title" content="Claude Sessions | Adam Kruger">
+  <meta property="og:description" content="Selected conversations with Claude, published like blog posts.">
+  <meta property="og:url" content="https://adamkruger.vercel.app/sessions/">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/sessions/sessions.css">
+</head>
+<body>
+<header class="header scrolled">
+    <nav class="nav">
+      <a href="/" class="logo">Adam Kruger</a>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="/#projects">Work</a></li>
+        <li><a href="/#side-projects">Side Projects</a></li>
+        <li><a href="/sessions/">Claude Sessions</a></li>
+        <li><a href="/#podcast-history">Listening</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+<main class="session-page sessions-index">
+<h1>Claude Sessions</h1>
+<p class="intro">Selected conversations with Claude, shared like blog posts. Each page shows my prompts and Claude's replies. Tool calls and their raw output are left out, and every session is checked for sensitive information before it goes up.</p>
+<div class="controls"><input id="q" type="search" placeholder="Search sessions" aria-label="Search sessions"><div class="topics" id="topic-filters"><button class="topic" data-topic="Claude Code">Claude Code</button><button class="topic" data-topic="Meta">Meta</button><button class="topic" data-topic="Privacy">Privacy</button><button class="topic" data-topic="Publishing">Publishing</button></div><p class="count" id="count"></p></div>
+<ol class="session-list" id="list">
+<li class="session-card" data-slug="claude-sessions-setup" data-topics="[&quot;Claude Code&quot;, &quot;Publishing&quot;, &quot;Privacy&quot;, &quot;Meta&quot;]"><a href="/sessions/claude-sessions-setup/"><h2>Sharing Claude sessions publicly, and building this page</h2></a><p class="session-meta">December 21, 2026 · Claude Opus 5.5 · Extra high effort · 7 prompts</p><p class="summary-line">Adam asks whether a free tool exists for sharing Claude chats. Claude compares the built-in sharing options and open-source exporters, tests one on this session (its raw output would have leaked private tool results), writes a cleaner that keeps only prompts and replies, and builds the sessions section this page lives in.</p><div class="topics"><span class="topic">Claude Code</span><span class="topic">Publishing</span><span class="topic">Privacy</span><span class="topic">Meta</span></div></li>
+</ol>
+</main>
+<footer class="footer"><p>© 2026 Adam Kruger.</p></footer>
+<script src="/script.js"></script><script src="/sessions/sessions.js"></script></body></html>
