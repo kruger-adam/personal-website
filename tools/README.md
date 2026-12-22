@@ -15,3 +15,7 @@ Needs `uv` (https://docs.astral.sh/uv/) or `pip install markdown-it-py`. Then in
 ## Phone or claude.ai/code
 
 Start a cloud Code session on this repo. The skill loads from the repo, so `/publish-session` works there too.
+
+## Poll submissions
+
+Entries sent in through `/polls/` wait in a queue. `python3 tools/polls.py list` shows them; see the top of `polls.py` for accepting and rejecting.

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biggest X Polls | Adam Kruger</title>
+<meta name="description" content="The most-voted polls on X found so far, ranked by total votes. Send in any that are missing.">
+<link rel="canonical" href="https://adamkruger.vercel.app/polls/">
+<meta property="og:title" content="Biggest X Polls">
+<meta property="og:description" content="The most-voted polls on X found so far, ranked by total votes. Send in any that are missing.">
+<meta property="og:url" content="https://adamkruger.vercel.app/polls/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one ranked column like a leaderboard; each poll is a row with its own vote bars, total on the right. */
+:root{
+  --bg:#f2f4f8; --surface:#ffffff; --fg:#141a2b; --muted:#5b6478; --line:#dde2ec;
+  --accent:#2f4fd8; --accent-soft:#e3e8fb; --bar:#cfd6e6; --ok:#17794a; --ok-soft:#dff3e8; --warn:#8a5a00; --warn-soft:#fbefd4; --danger:#b42318;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa3b8; --line:#2a3148;
+  --accent:#8ea2ff; --accent-soft:#24305c; --bar:#2c3550; --ok:#5fd39a; --ok-soft:#173a2a; --warn:#f0c160; --warn-soft:#3d3015; --danger:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1320; --surface:#171c2c; --fg:#e8ebf4; --muted:#9aa3b8; --line:#2a3148;
+  --accent:#8ea2ff; --accent-soft:#24305c; --bar:#2c3550; --ok:#5fd39a; --ok-soft:#173a2a; --warn:#f0c160; --warn-soft:#3d3015; --danger:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:32px}
+header{display:grid;gap:10px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,54px);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.stats b{color:var(--fg);font-weight:600}
+h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0}
+.section{display:grid;gap:14px}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.list{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 16px;padding:18px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rank{font-family:var(--mono);font-weight:600;font-size:22px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.2}
+.row:first-child .rank{color:var(--accent)}
+.main{min-width:0;display:grid;gap:8px}
+.q{font-weight:600;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted);align-items:center}
+.meta a{color:var(--accent);text-decoration:none}
+.meta a:hover{text-decoration:underline}
+.opts{display:grid;gap:5px;max-width:460px}
+.opt{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 8px;border-radius:4px;overflow:hidden;z-index:0}
+.opt::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--bar);z-index:-1;border-radius:4px}
+.opt.lead::before{background:var(--accent-soft)}
+.opt.lead{font-weight:600}
+.opt span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted);margin:0}
+.total{text-align:right;display:grid;align-content:start;gap:2px}
+.total .n{font-family:var(--mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.total .l{font-size:12px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+button{font:inherit;font-size:13px;font-weight:600;border-radius:6px;padding:7px 12px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:grid;gap:5px;font-size:13px;font-weight:500}
+label small{font-weight:400;color:var(--muted)}
+input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.msg{font-size:13px;margin:0}
+.msg.err{color:var(--danger)}
+.msg.ok{color:var(--ok)}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:560px){
+  .row{grid-template-columns:36px minmax(0,1fr);padding:16px}
+  .rank{font-size:18px}
+  .total{grid-column:2;text-align:left;display:flex;gap:8px;align-items:baseline}
+}
+@media (prefers-reduced-motion:no-preference){button{transition:filter .15s}button:hover:not(:disabled){filter:brightness(1.06)}}
+body{margin:0}
+[hidden]{display:none!important}
+.back{color:var(--muted);text-decoration:none;font-size:13px;justify-self:start}
+.back:hover{color:var(--accent)}
+.empty{padding:22px 20px;color:var(--muted);font-size:14px;background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="/">← Adam Kruger</a>
+  <header>
+    <div class="eyebrow">Leaderboard · ranked by total votes</div>
+    <h1>Biggest X Polls</h1>
+    <p class="lede">X has no way to search or sort polls by vote count, so this list is built by hand. These are the biggest found so far, with each total read off the post on X.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="section"><div id="list"><div class="empty">Loading polls…</div></div></section>
+
+  <section class="section">
+    <div class="section-head"><h2>Found a missing poll?</h2></div>
+    <p class="lede">Paste the link to the poll and its total votes, exactly as X shows them under the poll. I check each one on X before adding it.</p>
+    <form id="submit-form" novalidate>
+      <div class="grid2">
+        <label for="url">Link to the poll<input id="url" name="url" type="url" placeholder="https://x.com/name/status/…"></label>
+        <label for="votes">Total votes<input id="votes" name="votes" inputmode="numeric" placeholder="1,234,567"></label>
+      </div>
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="actions"><button class="primary" type="submit">Send for review</button></div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <footer>Vote counts are as shown on X when the poll closed. Polls on X are open to bots and multiple accounts, so totals reflect engagement, not public opinion.</footer>
+</main>
+<script>
+(function(){
+  function el(tag, cls, text, kids){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    (kids || []).forEach(function(c){ if (c) n.appendChild(c); });
+    return n;
+  }
+  function fmtDate(d){
+    var p = (d || '').split('-');
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return p.length === 3 ? months[+p[1]-1] + ' ' + (+p[2]) + ', ' + p[0] : '';
+  }
+  function row(p, i){
+    var lead = Math.max.apply(null, (p.options || []).map(function(o){ return o.pct; }).concat([0]));
+    var link = null;
+    if (/^https:\/\/x\.com\//.test(p.url)) {
+      link = el('a', null, 'View post ↗');
+      link.href = p.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    }
+    var opts = el('div', 'opts', null, (p.options || []).map(function(o){
+      var b = el('div', 'opt' + (o.pct === lead ? ' lead' : ''), null, [el('span', null, o.label), el('span', null, o.pct + '%')]);
+      b.style.setProperty('--w', o.pct + '%');
+      return b;
+    }));
+    return el('div', 'row', null, [
+      el('div', 'rank', String(i + 1)),
+      el('div', 'main', null, [
+        el('div', 'q', p.question),
+        el('div', 'meta', null, [el('span', null, '@' + p.author), el('span', null, fmtDate(p.date)), link]),
+        opts
+      ]),
+      el('div', 'total', null, [el('div', 'n', p.votes.toLocaleString('en-US')), el('div', 'l', 'votes')])
+    ]);
+  }
+
+  fetch('/polls/polls.json').then(function(r){
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function(polls){
+    polls.sort(function(a, b){ return b.votes - a.votes; });
+    var total = polls.reduce(function(s, p){ return s + p.votes; }, 0);
+    document.getElementById('list').replaceChildren(el('div', 'list', null, polls.map(row)));
+    document.getElementById('stats').replaceChildren(
+      el('span', null, null, [el('b', null, String(polls.length)), document.createTextNode(' polls')]),
+      el('span', null, null, [el('b', null, (Math.round(total / 1e5) / 10) + 'M'), document.createTextNode(' votes combined')])
+    );
+  }).catch(function(){
+    document.getElementById('list').replaceChildren(el('div', 'empty', 'Could not load the list. Refresh to try again.'));
+  });
+
+  var form = document.getElementById('submit-form');
+  var msg = document.getElementById('msg');
+  var button = form.querySelector('button');
+  function say(kind, text){ msg.className = 'msg ' + kind; msg.textContent = text; }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var body = { url: form.elements.url.value.trim(), votes: form.elements.votes.value.trim(), website: form.elements.website.value };
+    button.disabled = true;
+    say('', 'Sending…');
+    fetch('/api/poll-submission', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().then(function(d){
+        if (!r.ok) return say('err', d.error || 'Could not send it. Try again.');
+        form.reset();
+        say('ok', 'Sent. I’ll check it on X before adding it.');
+      }); })
+      .catch(function(){ say('err', 'Could not send it. Check your connection and try again.'); })
+      .then(function(){ button.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
