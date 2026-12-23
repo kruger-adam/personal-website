@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adam Kruger | Portfolio</title>
   <meta name="description" content="Adam Kruger — Recruiter at Coefficient Giving, focused on AI safety, global health, and high-impact work. Personal portfolio and side projects.">
   <link rel="canonical" href="https://adamkruger.vercel.app/">
@@ -12,288 +12,227 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <header class="header">
-    <nav class="nav">
-      <a href="#" class="logo">Adam Kruger</a>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <ul class="nav-links">
-        <li><a href="#projects">Work</a></li>
-        <li><a href="#side-projects">Side Projects</a></li>
-        <li><a href="#podcast-history">Listening</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <header class="band nav">
+    <a href="#top" class="logo">Adam Kruger</a>
+    <nav aria-label="Main">
+      <a href="#projects">Work</a>
+      <a href="#side-projects">Projects</a>
+      <a href="#podcast-history">Listening</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-layout">
-        <div class="hero-content">
-      <p class="hero-tagline">Hi, I'm</p>
-      <h1 class="hero-title">Adam Kruger</h1>
-      <p class="hero-subtitle">
-        As a recruiter at <a href="https://coefficientgiving.org/about-us/" target="_blank" rel="noopener">Coefficient Giving</a>, I'm grateful to play a small part in helping mitigate <a href="https://en.wikipedia.org/wiki/Existential_risk_from_artificial_intelligence" target="_blank" rel="noopener">existential risks from AI</a> and other emerging technologies, while supporting efforts to reduce suffering for <a href="https://ourworldindata.org/poverty" target="_blank" rel="noopener">humans in extreme poverty</a> and <a href="https://youtu.be/LQRAfJyEsko?si=CGICGadyTR3kEMxZ&t=47" target="_blank" rel="noopener">animals in factory farms</a>.
-      </p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+  <main id="top">
+    <section class="band hero">
+      <div class="intro">
+        <h1>Adam Kruger</h1>
+        <p>As a recruiter at <a href="https://coefficientgiving.org/about-us/" target="_blank" rel="noopener">Coefficient Giving</a>, I'm grateful to play a small part in helping mitigate <a href="https://en.wikipedia.org/wiki/Existential_risk_from_artificial_intelligence" target="_blank" rel="noopener">existential risks from AI</a> and other emerging technologies, while supporting efforts to reduce suffering for <a href="https://ourworldindata.org/poverty" target="_blank" rel="noopener">humans in extreme poverty</a> and <a href="https://youtu.be/LQRAfJyEsko?si=CGICGadyTR3kEMxZ&t=47" target="_blank" rel="noopener">animals in factory farms</a>.</p>
       </div>
-        </div>
-        <div class="hero-avatar">
-          <div class="constellation">
-            <svg class="constellation-lines" aria-hidden="true"></svg>
-            <div class="constellation-center">
-              <img src="images/profile.jpg" alt="Adam Kruger" onerror="this.onerror=null; this.src='https://github.com/kruger-adam.png';" />
-            </div>
-            <a href="https://www.linkedin.com/in/krugeradam" target="_blank" rel="noopener" class="constellation-node" data-index="0" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/kruger-adam" target="_blank" rel="noopener" class="constellation-node" data-index="1" title="GitHub"><i class="fa-brands fa-github"></i></a>
-            <a href="https://medium.com/@adamkruger" target="_blank" rel="noopener" class="constellation-node" data-index="2" title="Blog"><i class="fa-brands fa-medium"></i></a>
-            <a href="https://photos.app.goo.gl/TfkZuzR22tXsoaxYA" target="_blank" rel="noopener" class="constellation-node" data-index="3" title="Photography"><i class="fa-solid fa-camera"></i></a>
-            <a href="https://photos.app.goo.gl/yGhnJVUBrT7P74hX9" target="_blank" rel="noopener" class="constellation-node" data-index="4" title="Barkscapes"><i class="fa-solid fa-tree"></i></a>
-            <a href="https://www.goodreads.com/user/show/62753252-adam-kruger" target="_blank" rel="noopener" class="constellation-node" data-index="5" title="Goodreads"><i class="fa-brands fa-goodreads"></i></a>
-            <a href="https://www.strava.com/athletes/25916150" target="_blank" rel="noopener" class="constellation-node" data-index="6" title="Strava"><i class="fa-brands fa-strava"></i></a>
-            <a href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener" class="constellation-node" data-index="7" title="Podcast History"><i class="fa-solid fa-headphones"></i></a>
-          </div>
-        </div>
+      <div class="rink" id="rink">
+        <svg class="ice" aria-hidden="true"></svg>
+        <img class="face" src="images/profile.jpg" alt="Adam Kruger, smiling" width="1170" height="1170">
+        <div class="lamp" aria-hidden="true">Goal!</div>
+      </div>
+      <div class="score">
+        <p>Each puck is something I built. Shoot one past a goalie, or just tap it.</p>
+        <p id="tally" role="status"></p>
       </div>
     </section>
 
-    <section id="projects" class="section projects">
-      <h2 class="section-title">Work</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <img class="project-logo" src="images/logos/coefficientgiving.png" alt="Coefficient Giving" onerror="this.style.display='none'" />
-              <h3>Coefficient Giving</h3>
-            </div>
-            <p>Recruiter at a philanthropic funder and advisor—helping find and evaluate top talent for high-impact work across AI safety, global health, biosecurity, animal welfare, and more.</p>
-            <div class="project-links">
-              <a href="https://coefficientgiving.org" target="_blank" rel="noopener">Learn more</a>
-            </div>
-          </div>
+    <section id="projects" class="band work">
+      <h2>Work</h2>
+      <div class="jobs">
+        <article>
+          <h3>Coefficient Giving</h3>
+          <p>Recruiter at a philanthropic funder and advisor—helping find and evaluate top talent for high-impact work across AI safety, global health, biosecurity, animal welfare, and more.</p>
+          <div class="links"><a href="https://coefficientgiving.org" target="_blank" rel="noopener">Learn more</a></div>
         </article>
-        <article class="project-card">
-          <div class="project-info">
-            <div class="project-header">
-              <img class="project-logo" src="images/logos/ada.jpeg" alt="Ada" onerror="this.style.display='none'" />
-              <h3>Ada</h3>
-            </div>
-            <p>Previously built AI-powered customer experience that helps companies deliver exceptional support at scale.</p>
-            <div class="project-links">
-              <a href="https://ada.cx" target="_blank" rel="noopener">Visit Ada</a>
-              <a href="https://adam-at-ada.netlify.app/" target="_blank" rel="noopener">My impact at Ada</a>
-            </div>
-          </div>
+        <article>
+          <h3>Ada</h3>
+          <p>Previously built AI-powered customer experience that helps companies deliver exceptional support at scale.</p>
+          <div class="links"><a href="https://ada.cx" target="_blank" rel="noopener">Visit Ada</a><a href="https://adam-at-ada.netlify.app/" target="_blank" rel="noopener">My impact at Ada</a></div>
         </article>
       </div>
     </section>
 
-    <section id="side-projects" class="section projects">
-      <h2 class="section-title">Side Projects</h2>
-      <div class="projects-grid">
-        <article class="project-card">
-          <a class="project-thumb" href="https://kruger-adam.github.io/should-we-build-asi/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/should-we-build-asi.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Should We Build ASI?</h3>
-            </div>
-            <p>A hypothetical global vote on whether humanity should build Artificial Superintelligence. Submit your vote, share your reasoning, and see what others think.</p>
-            <div class="project-links">
-              <a href="https://kruger-adam.github.io/should-we-build-asi/" target="_blank" rel="noopener">Vote</a>
-              <a href="https://github.com/kruger-adam/should-we-build-asi" target="_blank" rel="noopener">GitHub</a>
-            </div>
+    <section id="side-projects" class="band side">
+      <h2>Side projects</h2>
+      <div class="lead">
+<article class="card" data-puck="82-0">
+          <a class="thumb" href="https://82and0hockey.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/hockey-82-0.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Hockey 82-0</h4>
+          <p>After seeing a viral basketball simulator take off, I built a hockey version with some new game modes. Draft an all-time NHL team from any era and simulate a full 82-game season—it was played over 200,000 times within the first couple of weeks.</p>
+          <div class="links">
+          <a href="https://82and0hockey.com" target="_blank" rel="noopener">Play</a>
+          <a href="https://github.com/kruger-adam/hockey-82-0" target="_blank" rel="noopener">GitHub</a>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="https://ai-safety-debates.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/ai-safety-questions.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>AI Safety's Open Questions</h3>
-            </div>
-            <p>Where I currently stand on open questions about how to make AI go well, and where others do. Sign in to add your own position, reply to others, or suggest a question.</p>
-            <div class="project-links">
-              <a href="https://ai-safety-debates.vercel.app/" target="_blank" rel="noopener">See the questions</a>
-              <a href="https://github.com/kruger-adam/ai-safety-debates" target="_blank" rel="noopener">GitHub</a>
-            </div>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="/alignment-bet/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/alignment-bet.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>The Alignment Bet</h3>
-            </div>
-            <p>An interactive model of whether alignment research lowers or raises the odds of catastrophe, given that a breakthrough also makes building superintelligence more likely. It opens on my view; set your own and share a link to compare.</p>
-            <div class="project-links">
-              <a href="/alignment-bet/">Try it</a>
-            </div>
+          </article>
+        <p class="big"><strong>200,000+</strong> plays in the first couple of weeks</p>
+      </div>
+      <h3>AI and where it goes</h3>
+      <div class="grid five">
+<article class="card" data-puck="ASI?">
+          <a class="thumb" href="https://kruger-adam.github.io/should-we-build-asi/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/should-we-build-asi.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Should We Build ASI?</h4>
+          <p>A hypothetical global vote on whether humanity should build Artificial Superintelligence. Submit your vote, share your reasoning, and see what others think.</p>
+          <div class="links">
+          <a href="https://kruger-adam.github.io/should-we-build-asi/" target="_blank" rel="noopener">Vote</a>
+          <a href="https://github.com/kruger-adam/should-we-build-asi" target="_blank" rel="noopener">GitHub</a>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="/polls/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/biggest-x-polls.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Biggest X Polls</h3>
-            </div>
-            <p>A leaderboard of the most-voted polls on X. X can't search or sort polls by votes, so the list is built by hand. Send in any big ones that are missing.</p>
-            <div class="project-links">
-              <a href="/polls/">See the list</a>
-            </div>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="/sessions/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/claude-sessions.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Claude Sessions</h3>
-            </div>
-            <p>Selected conversations with Claude, shared like blog posts: my prompts and Claude's replies, checked for sensitive information before they go up.</p>
-            <div class="project-links">
-              <a href="/sessions/">Browse sessions</a>
-            </div>
+          </article>
+<article class="card" data-puck="Open Qs">
+          <a class="thumb" href="https://ai-safety-debates.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/ai-safety-questions.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>AI Safety's Open Questions</h4>
+          <p>Where I currently stand on open questions about how to make AI go well, and where others do. Sign in to add your own position, reply to others, or suggest a question.</p>
+          <div class="links">
+          <a href="https://ai-safety-debates.vercel.app/" target="_blank" rel="noopener">See the questions</a>
+          <a href="https://github.com/kruger-adam/ai-safety-debates" target="_blank" rel="noopener">GitHub</a>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb project-thumb--center" href="https://www.youtube.com/watch?v=qHpnWiBHHaU" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/seat-at-the-table.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Seat at the Table</h3>
-            </div>
-            <p>Built a fake AI chat interface for Suzy Shepherd's short film <em>Seat at the Table</em>—the chatbot I created appears in the film itself. As the launch of a powerful new AI approaches, developers and concerned observers clash over its risks and ethical implications, questioning who truly controls the future as digital minds begin to outpace their creators.</p>
-            <div class="project-links">
-              <a href="https://www.youtube.com/watch?v=qHpnWiBHHaU" target="_blank" rel="noopener">Watch the film</a>
-            </div>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/podcast-history.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Podcast History</h3>
-            </div>
-            <p>A shareable page that tracks what I've been listening to. Connects to Pocket Casts and syncs automatically every 12 hours—public profile with stats, episode notes, and playback history.</p>
-            <div class="project-links">
-              <a href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener">My listening history</a>
-              <a href="https://podcast-history-app.vercel.app" target="_blank" rel="noopener">Try it</a>
-              <a href="https://github.com/kruger-adam/podcast-history-app" target="_blank" rel="noopener">GitHub</a>
-            </div>
+          </article>
+<article class="card" data-puck="The Bet">
+          <a class="thumb" href="/alignment-bet/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/alignment-bet.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>The Alignment Bet</h4>
+          <p>An interactive model of whether alignment research lowers or raises the odds of catastrophe, given that a breakthrough also makes building superintelligence more likely. It opens on my view; set your own and share a link to compare.</p>
+          <div class="links">
+          <a href="/alignment-bet/">Try it</a>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="https://thealignedapp.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/aligned.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <img class="project-logo" src="images/logos/aligned.png" alt="Aligned" onerror="this.style.display='none'" />
-              <h3>Aligned</h3>
-            </div>
-            <p>A web app for opinion and value tracking—maps where opinions converge and diverge using binary polling, measures agreement rates between users, and compares human vs. AI alignment. Each day, an AI-generated question is posted based on the most popular content from the EA Forum and LessWrong. Questions are also generated following each new episode of Lenny's Podcast, the Future of Life Institute Podcast, and Open to Debate.</p>
-            <div class="project-links">
-              <a href="https://thealignedapp.com" target="_blank" rel="noopener">Try it</a>
-              <a href="https://forum.effectivealtruism.org/posts/Rb4HmkapRtDtFWNyj/seeking-feedback-a-tool-for-opinion-value-tracking-and" target="_blank" rel="noopener">EA Forum post</a>
-            </div>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb project-thumb--icon" href="https://smart-shuffle.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><i class="fa-solid fa-shuffle"></i></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Smart Shuffle</h3>
-            </div>
-            <p>A self-learning YouTube Music player that recommends songs based on your listening behavior. Tracks plays, skips, and superlikes to surface music you'll actually want to hear—gets smarter the more you use it.</p>
-            <div class="project-links">
-              <a href="https://smart-shuffle.vercel.app" target="_blank" rel="noopener">Try it</a>
-              <a href="https://github.com/kruger-adam/music-recommender" target="_blank" rel="noopener">GitHub</a>
-            </div>
+          </article>
+<article class="card" data-puck="Aligned">
+          <a class="thumb" href="https://thealignedapp.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/aligned.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Aligned</h4>
+          <p>A web app for opinion and value tracking—maps where opinions converge and diverge using binary polling, measures agreement rates between users, and compares human vs. AI alignment. Each day, an AI-generated question is posted based on the most popular content from the EA Forum and LessWrong. Questions are also generated following each new episode of Lenny's Podcast, the Future of Life Institute Podcast, and Open to Debate.</p>
+          <div class="links">
+          <a href="https://thealignedapp.com" target="_blank" rel="noopener">Try it</a>
+          <a href="https://forum.effectivealtruism.org/posts/Rb4HmkapRtDtFWNyj/seeking-feedback-a-tool-for-opinion-value-tracking-and" target="_blank" rel="noopener">EA Forum post</a>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb" href="https://82and0hockey.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/hockey-82-0.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Hockey 82-0</h3>
-            </div>
-            <p>After seeing a viral basketball simulator take off, I built a hockey version with some new game modes. Draft an all-time NHL team from any era and simulate a full 82-game season—it was played over 200,000 times within the first couple of weeks.</p>
-            <div class="project-links">
-              <a href="https://82and0hockey.com" target="_blank" rel="noopener">Play</a>
-              <a href="https://github.com/kruger-adam/hockey-82-0" target="_blank" rel="noopener">GitHub</a>
-            </div>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb project-thumb--art" href="https://podcasts.apple.com/us/podcast/adam-kruger-podcast/id1472368113" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/adam-kruger-podcast.jpg" alt="" loading="lazy" width="800" height="450"></a>
-          <div class="project-info">
-            <div class="project-header">
-              <img class="project-logo" src="images/logos/podcast.png" alt="Adam Kruger Podcast" onerror="this.style.display='none'" />
-              <h3>Adam Kruger Podcast</h3>
-            </div>
-            <p>Conversations with interesting people—68 episodes on effective altruism, coaching, local government, AI, networking, philanthropy, and more. Previously called "Can I Ask You a Question?"</p>
-            <div class="project-links">
-              <a href="https://podcasts.apple.com/us/podcast/adam-kruger-podcast/id1472368113" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
-            </div>
+          </article>
+<article class="card" data-puck="Film">
+          <a class="thumb thumb--center" href="https://www.youtube.com/watch?v=qHpnWiBHHaU" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/seat-at-the-table.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Seat at the Table</h4>
+          <p>Built a fake AI chat interface for Suzy Shepherd's short film <em>Seat at the Table</em>—the chatbot I created appears in the film itself. As the launch of a powerful new AI approaches, developers and concerned observers clash over its risks and ethical implications, questioning who truly controls the future as digital minds begin to outpace their creators.</p>
+          <div class="links">
+          <a href="https://www.youtube.com/watch?v=qHpnWiBHHaU" target="_blank" rel="noopener">Watch the film</a>
           </div>
-        </article>
-        <article class="project-card">
-          <a class="project-thumb project-thumb--icon" href="https://forum.effectivealtruism.org/posts/HuteREmRrk8JBm3N8/are-there-any-orgs-interested-in-free-web-app-development" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><i class="fa-solid fa-code"></i></a>
-          <div class="project-info">
-            <div class="project-header">
-              <h3>Web &amp; App Development</h3>
-            </div>
-            <p>I offer free web and app development for impactful organizations—I love building things. Past projects include Aligned, an RSVP reading app, and various websites.</p>
-            <div class="project-links">
-              <a href="https://forum.effectivealtruism.org/posts/HuteREmRrk8JBm3N8/are-there-any-orgs-interested-in-free-web-app-development" target="_blank" rel="noopener">EA Forum post</a>
-            </div>
           </div>
-        </article>
+          </article>
+      </div>
+      <h3>Podcasts and music</h3>
+      <div class="grid three">
+<article class="card" data-puck="Podcast">
+          <a class="thumb thumb--art" href="https://podcasts.apple.com/us/podcast/adam-kruger-podcast/id1472368113" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/adam-kruger-podcast.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Adam Kruger Podcast</h4>
+          <p>Conversations with interesting people—68 episodes on effective altruism, coaching, local government, AI, networking, philanthropy, and more. Previously called "Can I Ask You a Question?"</p>
+          <div class="links">
+          <a href="https://podcasts.apple.com/us/podcast/adam-kruger-podcast/id1472368113" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
+          </div>
+          </div>
+          </article>
+<article class="card" data-puck="Heard">
+          <a class="thumb" href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="images/thumbs/podcast-history.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Podcast History</h4>
+          <p>A shareable page that tracks what I've been listening to. Connects to Pocket Casts and syncs automatically every 12 hours—public profile with stats, episode notes, and playback history.</p>
+          <div class="links">
+          <a href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener">My listening history</a>
+          <a href="https://podcast-history-app.vercel.app" target="_blank" rel="noopener">Try it</a>
+          <a href="https://github.com/kruger-adam/podcast-history-app" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          </div>
+          </article>
+<article class="card" data-puck="Shuffle">
+          <a class="thumb thumb--icon" href="https://smart-shuffle.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M30 30h22c22 0 34 30 56 30h18M30 60h22c8 0 15-4 21-9M88 39c6-5 12-9 20-9h18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M122 18l16 12-16 12zM122 48l16 12-16 12z" fill="currentColor"/></svg></a>
+          <div class="info">
+          <h4>Smart Shuffle</h4>
+          <p>A self-learning YouTube Music player that recommends songs based on your listening behavior. Tracks plays, skips, and superlikes to surface music you'll actually want to hear—gets smarter the more you use it.</p>
+          <div class="links">
+          <a href="https://smart-shuffle.vercel.app" target="_blank" rel="noopener">Try it</a>
+          <a href="https://github.com/kruger-adam/music-recommender" target="_blank" rel="noopener">GitHub</a>
+          </div>
+          </div>
+          </article>
+      </div>
+      <h3>Everything else</h3>
+      <div class="grid three">
+<article class="card" data-puck="Polls">
+          <a class="thumb" href="/polls/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/biggest-x-polls.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Biggest X Polls</h4>
+          <p>A leaderboard of the most-voted polls on X. X can't search or sort polls by votes, so the list is built by hand. Send in any big ones that are missing.</p>
+          <div class="links">
+          <a href="/polls/">See the list</a>
+          </div>
+          </div>
+          </article>
+<article class="card" data-puck="Claude">
+          <a class="thumb" href="/sessions/" tabindex="-1" aria-hidden="true"><img src="images/thumbs/claude-sessions.jpg" alt="" loading="lazy" width="800" height="450"></a>
+          <div class="info">
+          <h4>Claude Sessions</h4>
+          <p>Selected conversations with Claude, shared like blog posts: my prompts and Claude's replies, checked for sensitive information before they go up.</p>
+          <div class="links">
+          <a href="/sessions/">Browse sessions</a>
+          </div>
+          </div>
+          </article>
+<article class="card" data-puck="Free dev">
+          <a class="thumb thumb--icon" href="https://forum.effectivealtruism.org/posts/HuteREmRrk8JBm3N8/are-there-any-orgs-interested-in-free-web-app-development" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M60 24L36 45l24 21M100 24l24 21-24 21M88 18L72 72" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="info">
+          <h4>Web &amp; App Development</h4>
+          <p>I offer free web and app development for impactful organizations—I love building things. Past projects include Aligned, an RSVP reading app, and various websites.</p>
+          <div class="links">
+          <a href="https://forum.effectivealtruism.org/posts/HuteREmRrk8JBm3N8/are-there-any-orgs-interested-in-free-web-app-development" target="_blank" rel="noopener">EA Forum post</a>
+          </div>
+          </div>
+          </article>
       </div>
     </section>
 
-    <section id="podcast-history" class="section podcast-history">
-      <h2 class="section-title">Podcast History and Takeaways</h2>
-      <p class="podcast-history-intro">My full podcast history, synced from Pocket Casts every 12 hours, with my takeaways on some episodes. <a href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener">Open full page ↗</a></p>
+    <section id="podcast-history" class="band listen">
+      <h2>What I'm listening to</h2>
+      <p>My full podcast history, synced from Pocket Casts every 12 hours, with my takeaways on some episodes. <a href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener">Open full page ↗</a></p>
       <iframe
         src="https://podcast-history-app.vercel.app/u/adamkruger"
-        class="podcast-history-frame"
+        class="frame"
         title="Adam Kruger's Podcast History"
         loading="lazy"
       ></iframe>
     </section>
 
-    <section id="contact" class="section contact">
-      <h2 class="section-title">Contact</h2>
-      <p class="contact-intro">
-        Interested in working together or just want to say hi? I'd love to hear from you.
-      </p>
-      <div class="contact-links contact-links-desktop">
-        <a href="https://www.linkedin.com/in/krugeradam" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="mailto:adamkruger94@gmail.com" class="contact-link"><i class="fa-solid fa-envelope"></i> Email</a>
-      </div>
-      <div class="contact-links contact-links-mobile">
-        <a href="https://www.linkedin.com/in/krugeradam" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-        <a href="mailto:adamkruger94@gmail.com" class="contact-link"><i class="fa-solid fa-envelope"></i> Email</a>
-        <a href="https://github.com/kruger-adam" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-github"></i> GitHub</a>
-        <a href="https://medium.com/@adamkruger" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-medium"></i> Blog</a>
-        <a href="https://photos.app.goo.gl/TfkZuzR22tXsoaxYA" target="_blank" rel="noopener" class="contact-link"><i class="fa-solid fa-camera"></i> Photography</a>
-        <a href="https://photos.app.goo.gl/yGhnJVUBrT7P74hX9" target="_blank" rel="noopener" class="contact-link"><i class="fa-solid fa-tree"></i> Barkscapes</a>
-        <a href="https://www.goodreads.com/user/show/62753252-adam-kruger" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-goodreads"></i> Goodreads</a>
-        <a href="https://www.strava.com/athletes/25916150" target="_blank" rel="noopener" class="contact-link"><i class="fa-brands fa-strava"></i> Strava</a>
-      </div>
+    <section id="contact" class="band contact">
+      <h2>Say hi</h2>
+      <p>Interested in working together or just want to say hi? I'd love to hear from you.</p>
+      <a class="mail" href="mailto:adamkruger94@gmail.com">adamkruger94@gmail.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/krugeradam" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/kruger-adam" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://medium.com/@adamkruger" target="_blank" rel="noopener">Blog</a></li>
+        <li><a href="https://photos.app.goo.gl/TfkZuzR22tXsoaxYA" target="_blank" rel="noopener">Photography</a></li>
+        <li><a href="https://photos.app.goo.gl/yGhnJVUBrT7P74hX9" target="_blank" rel="noopener">Barkscapes</a></li>
+        <li><a href="https://www.goodreads.com/user/show/62753252-adam-kruger" target="_blank" rel="noopener">Goodreads</a></li>
+        <li><a href="https://www.strava.com/athletes/25916150" target="_blank" rel="noopener">Strava</a></li>
+        <li><a href="https://podcast-history-app.vercel.app/u/adamkruger" target="_blank" rel="noopener">Podcast history</a></li>
+      </ul>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© 2025 Adam Kruger. Built with care.</p>
-  </footer>
+  <footer class="band">© 2026 Adam Kruger. Built with care.</footer>
 
-  <script src="script.js"></script>
+  <dialog id="card" aria-label="Project"><div></div><button type="button">Back to the ice</button></dialog>
+  <script src="home.js"></script>
 </body>
 </html>
